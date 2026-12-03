@@ -53,7 +53,7 @@
     · renderRangeView() ........... the Range view: every figure in two lanes,
                                      SVG; unit always beside a dot,
                                      study name on row hover or via the
-                                     "Show study names" checkbox
+                                     "Show study names" switch above the chart
     · renderSources() ............. "Sources" tab (methodology, tiers, citations)
     · theme switch ................ applyTheme / buildThemeSwitch
     · share ....................... shareUrl / wireShare — native sheet, then
@@ -674,6 +674,13 @@ button.tierrow[aria-pressed="false"] b{text-decoration:line-through}
 .charthead{display:flex;flex-direction:column;gap:2px;padding:4px 4px 8px}
 .charttitle{font-size:.95rem;font-weight:700;color:var(--ink)}
 .chartsub{font-size:.78rem;color:var(--ink-soft);line-height:1.35}
+/* Range chart header: title block, then the Show-study-names switch. Wraps under the title on a phone. */
+.charthead-range{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.chartheadtext{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 220px}
+.namestoggle{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.namestoggle .ico{width:24px;height:24px;flex:none;color:var(--ink-soft)}
+.namestoggle[aria-checked="true"] .ico{color:var(--ink)}
+.namestoggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .n-short{display:none}
 .rangewrap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px 4px;box-shadow:var(--card-glow)}
 .rangesvg{display:block;width:100%}
@@ -916,7 +923,7 @@ footer a:hover{text-decoration-thickness:2px}
    7. Boxes: the "Showing…" line is outlined; the legend, the View row and the view's
       one-line explanation are one outline drawn as three adjoining pieces (they are
       three siblings in the markup). The Range view's zebra rows carry hairline
-      edges (.stripedge). With Show study names ticked the Range view reserves a
+      edges (.stripedge). With Show study names on the Range view reserves a
       left-justified name column (NAME_COL_W); on screen the same column when wide, a name line above each row when narrow.
    8. The footer carries the full canonical address. The address a browser prints in its own header/footer is the browser's,
       not ours; the README tells people to switch that off.
@@ -1009,6 +1016,7 @@ footer a:hover{text-decoration-thickness:2px}
     border:1px solid var(--ink-soft);border-radius:6px;background:var(--track-bg);padding:4px 10px;margin:0 0 2px;
   }
   .filterbody,.filterbody[hidden]{display:block;border:0;margin:4px 0 0;padding:0}
+  .namestoggle{display:none !important}   /* the state prints as "names shown" in the summary; the switch itself is a screen control */
   .filterbody>*:not(.note){display:none !important}   /* checkboxes and tier chips */
   .filterbar .note{font-size:.76rem}
 
@@ -1132,8 +1140,6 @@ footer a:hover{text-decoration-thickness:2px}
     <div class="filterbody" id="filterBody" hidden>
       <label><input type="checkbox" id="mtbOnly" checked> MTB studies only</label>
       <label id="rangesControl"><input type="checkbox" id="showRanges" checked> Show ranges</label>
-      <!-- Range view only — setTabControls() shows it when the active view has names. -->
-      <label id="namesControl" style="display:none"><input type="checkbox" id="showNames"> Show study names</label>
       <!-- Confidence toggles are BUILT FROM CONF_META by buildTierFilters(). -->
       <span class="tierfilter" id="tierFilter"></span>
       <span class="note" id="filterNote"><span class="n-full">Bars and dots plot the dollar figure exactly as each study reported it. Studies measure different things — a day, a night, a trip, a whole visit — so a unit badge sits on every value. Don't read two different units as directly comparable; that inconsistency is itself part of the story (see Sources tab).</span><span class="n-short">Each figure is plotted exactly as its study reported it, in that study's own unit (day, night, trip or visit). Figures with different units are not directly comparable.</span></span>
@@ -1587,8 +1593,8 @@ const TABS=[
    The default view is DEFAULT_AXIS below, not "the first one". =================
      id      "linear" | "log" | "range" — read by renderBySite / barLine, so a new
              one also needs a branch there; this registry only names and describes it
-     names   true if the view has study names to show, which makes the filter bar's
-             "Show study names" checkbox appear while it is the active view
+     names   true if the view has study names to show (the "Show study names"
+             switch is drawn in that view's own chart header; it is not a filter)
      label   the button text
      printNote  false = leave the note off a print (the scale-start sentence still prints)
      note    the one line printed above the chart saying what the geometry MEANS.
@@ -1623,7 +1629,7 @@ const HASH_ALIASES=[
      showing    "{n} of {total}" counts the figures the filters let through
      mtbOn / mtbOff        the MTB-only filter's state
      rangesOff             printed only when ranges are hidden (on is the default)
-     namesOn               printed only when Show study names is ticked (off is the default)
+     namesOn               printed only when Show study names is on (default: on from 640px up, off on a phone)
      tiersAll / tiersSome  the confidence filter's state; {list} is the letters
    tabsLabel  the accessible name of the tab bar.
    viewLabel  the Linear / Log / Range switch's label and accessible name.
@@ -1648,6 +1654,7 @@ const UI_TEXT={
   viewLabel:"View",
   laneNonlocal:"Out-of-town visitors", laneLocal:"Local residents",
   chartTitle:"Reported visitor spending, by study",
+  namesToggle:"Show study names",
   chartSub:"Dollars on a log scale. Each figure is in the unit its study reported.",
   laneEmpty:"No figure reported in the studies shown.",
   rangeAria:"Reported visitor spending by study on a log scale, out-of-town visitors above local residents",
@@ -1707,7 +1714,7 @@ const PRINT_RANGE_W=740;         // Range view: width it is redrawn at for print
                                 // leave 698-720px between the margins, so 740 scales DOWN slightly (~0.95) and the
                                 // 12px labels still print at ~8.5pt. Drawn at screen width (often 950+) and scaled down, they
                                 // printed at ~7pt. Raise it and the print labels shrink; lower it and they grow.
-const NAME_COL_W=340;            // Range view, "Show study names" ticked: width of the left-justified name column, CSS px (print always; screen when wide enough).
+const NAME_COL_W=340;            // Range view, "Show study names" on: width of the left-justified name column, CSS px (print always; screen when wide enough).
                                 // The plot moves right to make room. Sized so the longest name ("Pikes Peak Region – Non-Resident
                                 // Overnight · Colorado", 53 characters at 11px) fits whole; shrink it and long labels start losing their
                                 // place name to the ellipsis. Only the longest ("Custer Gallatin NF – Other Study Areas") is still cut
@@ -1728,7 +1735,7 @@ const WIDE_MIN_PX=640;          // the one phone/desktop breakpoint the script n
 let activeTab=TABS[0].id;
 let filterMtbOnly=true;
 let filterShowRanges=true;
-let filterShowNames=false;   // Range view only: print every study name at once, not just the hovered row's
+let filterShowNames=window.innerWidth>=WIDE_MIN_PX;   // Range view only: label every study at once, not just the hovered row. ON from the 640px breakpoint up, OFF on a phone (too crowded). Set once, at load; the toggle above the chart changes it
 let axisMode=DEFAULT_AXIS;   // an AXES id; a deep link (HASH_ALIASES) can set it before first paint
 const filterTiers=Object.fromEntries(Object.keys(CONF_META).map(k=>[k, CONF_META[k].shown!==false]));
 
@@ -2129,10 +2136,28 @@ function renderRangeView(container,rows){
     });
     y=rowsTop+rowsH+laneFoot;
   });
-  html+=`<div class="rangewrap"><div class="charthead"><span class="charttitle">${esc(UI_TEXT.chartTitle)}</span><span class="chartsub">${esc(UI_TEXT.chartSub)}</span></div><svg class="rangesvg${filterShowNames?" shownames":""}" viewBox="0 0 ${W} ${y}" width="100%" role="img" aria-label="${esc(UI_TEXT.rangeAria)}">${svg}</svg></div>`;
+  html+=`<div class="rangewrap"><div class="charthead charthead-range"><div class="chartheadtext"><span class="charttitle">${esc(UI_TEXT.chartTitle)}</span><span class="chartsub">${esc(UI_TEXT.chartSub)}</span></div>${namesToggleHtml()}</div><svg class="rangesvg${filterShowNames?" shownames":""}" viewBox="0 0 ${W} ${y}" width="100%" role="img" aria-label="${esc(UI_TEXT.rangeAria)}">${svg}</svg></div>`;
   container.innerHTML=html;
   wireAxisButtons(container);
   wireBarEvents(container);
+  wireNamesToggle(container);
+}
+// The "Show study names" switch, top of the Range chart. Lucide toggle-right = on, toggle-left = off. It lives in the chart's own
+// header (not the filter bar) so it exists only where it does anything, and is rebuilt with every render.
+const ICON_TOGGLE_ON='<svg class="ico" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="15" cy="12" r="3"/><rect width="20" height="14" x="2" y="5" rx="7"/></svg>';
+const ICON_TOGGLE_OFF='<svg class="ico" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="12" r="3"/><rect width="20" height="14" x="2" y="5" rx="7"/></svg>';
+function namesToggleHtml(){
+  return `<button type="button" class="namestoggle" role="switch" aria-checked="${filterShowNames}">${filterShowNames?ICON_TOGGLE_ON:ICON_TOGGLE_OFF}<span>${esc(UI_TEXT.namesToggle)}</span></button>`;
+}
+function wireNamesToggle(container){
+  const b=container.querySelector(".namestoggle");
+  if(!b) return;
+  b.addEventListener("click",()=>{
+    filterShowNames=!filterShowNames;
+    renderActiveTab();
+    const nb=document.querySelector(".namestoggle");   // the render replaced the button; give the keyboard its place back
+    if(nb) nb.focus({preventScroll:true});
+  });
 }
 // Row height for a print, shrunk so the whole chart still fits one page when many rows are shown (MTB-only off, Low on).
 // Normal views stay at STRIP_ROW_H; only a long chart is tightened, and never below PRINT_ROW_H_MIN.
@@ -2155,7 +2180,6 @@ function fitName(name,room,charPx=STRIP_CHAR_PX){
 function setAxis(id){
   if(!AXES.some(a=>a.id===id) || id===axisMode) return;
   axisMode=id;
-  syncNamesControl();
   buildLegendTop();
   syncShareHref();
   if(activeTab==="bysite") renderActiveTab();
@@ -2503,17 +2527,11 @@ function setActiveTab(id){
 function setTabControls(tab){
   document.getElementById("rangesControl").style.display = tab.ranges ? "flex" : "none";
   document.getElementById("filterNote").style.display = tab.chart ? "" : "none";
-  syncNamesControl();
 }
 // True while the active view is one that has study names to show (AXES[].names).
 function hasNames(){
   const tab=TABS.find(t=>t.id===activeTab), ax=AXES.find(a=>a.id===axisMode);
   return !!(tab && tab.chart && ax && ax.names);
-}
-// The "Show study names" checkbox belongs to a VIEW, not a tab, so it is re-synced
-// whenever either changes: from setTabControls() and from setAxis().
-function syncNamesControl(){
-  document.getElementById("namesControl").style.display = hasNames() ? "flex" : "none";
 }
 // Open or fold the filter controls. The button is a disclosure: aria-expanded
 // says which, aria-controls says what it governs.
@@ -2527,9 +2545,6 @@ function wireFilters(){
   });
   document.getElementById("showRanges").addEventListener("change",e=>{
     filterShowRanges=e.target.checked; renderActiveTab();
-  });
-  document.getElementById("showNames").addEventListener("change",e=>{
-    filterShowNames=e.target.checked; renderActiveTab();
   });
   const tog=document.getElementById("filterToggle");
   tog.addEventListener("click",()=>{
