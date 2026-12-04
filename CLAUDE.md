@@ -72,7 +72,7 @@ inline in a render function, or a threshold living inside an `if`, is a bug.
 
 | To add | Do |
 |---|---|
-| a site | one entry in `SITES` |
+| a site | one entry in `SITES`, including its `place` (a city only if certain, else the state or country; left out, its Show-study-names label is the bare name) |
 | a non-USD study | one entry in `FOREIGN_SITES` — same field contract plus `cur` and `curSym`. It lists in the Sources tab and is held out of the chart. Read that array's comment before wiring up a normalized-currency view |
 | a tab | write the render function, add one line to `TABS` (it becomes shareable at `/studies/#<id>` for free) |
 | a theme | one entry in `THEMES` + one CSS `[data-theme="…"]` block. Nothing else — not even the pre-paint shim |
@@ -195,8 +195,9 @@ tidy up reintroduces the bug.
   tracks. Widen the variable if a value overflows; never let the column size itself.
 - **The Range view is SVG measured at render time, and the 22 is the card.** `renderRangeView` takes the panel's width minus 22 (the `.rangewrap` card's 10px padding and 1px border, both sides). Change that padding and change the 22. It redraws only when the width really changes (a rotation), not when a phone's address bar resizes its height; the tap targets are invisible 12px circles (half a row, so neighbours never overlap), drawn last inside each row so no label or dot paints over them.
 - **Every dot in the Range view shows its unit at all times; only the study NAME is hover-only.** The old Range tab's bare dots broke the rule that every value carries its unit, and hiding the name must not bring that back. The unit is its own `<text>` and the name (`.stripname`, via `fitName`) is a second one beyond it, so truncating the name can never drop the unit. Each row is one `<g class="striprow">` so that pointing at any part of it, not just the dot, reveals the name. There is deliberately no fade: it lags a cursor sweeping down the plot. The *Show study names* switch (`filterShowNames`) sits in the Range chart's own header (`namesToggleHtml()` / `wireNamesToggle()`), not the filter bar, so it exists only where it does anything and is rebuilt with every render. It defaults ON from `WIDE_MIN_PX` (640) up and OFF on a phone, decided once at load. On, it forces every name visible via a `shownames` class on the SVG, left-justified: a column beside the plot when the panel is wide enough (`NAME_COL_MIN_PLOT`), otherwise a name line above each row. Labels are `name · place` (`studyLabel()`, the `place` field on each row).
-- **Defaults live in three named places:** `DEFAULT_THEME` (Daylight), `DEFAULT_AXIS`
-  (Range) and `CONF_META[k].shown` (Low starts unticked). The default view's address
+- **Defaults live in four named places:** `DEFAULT_THEME` (Daylight), `DEFAULT_AXIS`
+  (Range), `CONF_META[k].shown` (Low starts unticked) and `filterShowNames` (on from 640px up,
+  off on a phone, set once at load). The default view's address
   is the bare URL, so `shareUrl()` returns no hash for it; Linear has its own
   `#linear` alias now. Do not reintroduce "the first entry is the default" — it is why
   reordering the View switch used to change what the tool opened on.
