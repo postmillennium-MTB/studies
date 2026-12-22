@@ -12,7 +12,7 @@ Share button all point at.
 
 ## What this tool does
 
-Puts 21 site-level spending figures from 17 published studies side by side, without
+Puts 20 site-level spending figures from 17 published studies side by side, without
 smoothing over the three things that make them hard to compare:
 
 1. **They measure different units.** Some report per day, some per night, some per
@@ -30,8 +30,8 @@ smoothing over the three things that make them hard to compare:
 
 | Control | Effect |
 |---|---|
-| **Filters** (button) | Folds the controls below away. Shut by default on a phone, open from 640px up. The line under it always states what is filtered: *Showing 12 of 21 · MTB only · tiers V, M* |
-| **MTB studies only** | Hides the 6 general-cycling / paved-trail comparison entries |
+| **Filters** (button) | Folds the controls below away. Shut by default on a phone, open from 640px up. The line under it always states what is filtered: *Showing 12 of 20 · MTB only · tiers V, M* |
+| **MTB studies only** | Hides the 5 general-cycling / paved-trail comparison entries |
 | **Show ranges** | Draws the high bound where a source gave a range instead of one number |
 | **Show study names** (Range view only) | A switch at the top of the Range chart (not in Filters). On by default from 640px wide up, off on a phone; off, a Range row shows only its unit until you point at it. On, every study is labelled at once, left-justified, as name · place (e.g. *Coldwater Bike Trail · Anniston, Alabama*): in a column beside the plot on a wide screen, on its own line above the dots on a phone |
 | **Confidence** chips | Show or hide each tier. **Low starts unticked**, so the tool opens showing Verified and Medium only; tick it to bring the Low rows back |
@@ -56,13 +56,13 @@ only layout that doesn't pan the page sideways (see `CLAUDE.md`).
 
 File → Print (or *Save as PDF*) from the open tab. The print layout is its own stylesheet and changes nothing on screen.
 
-- **What prints:** the tab you are on. The filter line (*Showing 12 of 21 · MTB only · tiers V, M*), the legend and the units caveat all print, so a page says what it is filtered to. The buttons, tabs, theme switch and Share do not.
+- **What prints:** the tab you are on. The filter line (*Showing 12 of 20 · MTB only · tiers V, M*), the legend and the units caveat all print, so a page says what it is filtered to. The buttons, tabs, theme switch and Share do not.
 - **Sources tab:** every note is opened for the print and closed again afterwards. Each source's web address is printed under its citation, since a link does nothing on paper. The table header repeats on each page, and each note runs full-width under its row.
 - **Colors:** all four themes print on white paper and keep their own title face and hue family, with colors re-tuned for ink. The two cohorts also differ in *lightness* (2.1:1 or more in every theme), so Local and Non-local stay distinct on a black-and-white printer. Every print color is at least 4.5:1 on white.
 - **Range view:** redrawn at page width while printing so its labels print at about 8.5pt rather than 7pt.
   - The zebra rows have a thin, slightly darker grey line on their top and bottom edges.
   - **Show study names** on: on paper the labels print in their own left-justified column, with the plot to its right (there is no hover on paper). Off, a row prints only its unit, as before. On screen it is the same left-justified labels (column when wide, line above each row when narrow).
-- **Boxes and trimming:** the filter line (*Showing 14 of 21 · …*) and the legend are each outlined. On paper the View switch is left off, the units caveat is a two-line version, and the Range view drops its "point at a row…" explanation (it keeps the sentence saying where the scale starts). The Range plot carries a heading, *Reported visitor spending, by study*, with the lanes *Out-of-town visitors* and *Local residents*.
+- **Boxes and trimming:** the filter line (*Showing 12 of 20 · …*) and the legend are each outlined. On paper the View switch is left off, the units caveat is a two-line version, and the Range view drops its "point at a row…" explanation (it keeps the sentence saying where the scale starts). The Range plot carries a heading, *Reported visitor spending, by study*, with the lanes *Out-of-town visitors* and *Local residents*.
 - **One page:** the Range view tightens its row height when many studies are shown (MTB-only off, Low on), down to a floor of 17px, so even the fullest chart prints on one Letter page. The constants are `PRINT_RANGE_MAX_H` and `PRINT_ROW_H_MIN`.
 - **Footer:** prints the full address, `www.postmillenniumrenaissance.com/studies/`. The address in the bottom-left corner of some prints (for example `postmillennium-mtb.github.io/studies/`) is the *browser's* own footer, not the page's; turn **Headers and footers** off in the print dialog to remove it.
 - **In the print dialog:** turn **Headers and footers** off (the page prints its own page numbers in Chrome and Edge 131+) and leave **Background graphics** on or off as you like — the tool forces its own bars and badges to print either way. Portrait works for every view; landscape also works, it just leaves more white.
@@ -104,7 +104,7 @@ the green was the Local bar's green.
 |---|---|---|
 | **V** — Verified | A primary study's own direct rider survey | 10 |
 | **M** — Medium | A blended/synthesis figure across trails, or reached only through a secondary compilation whose original study wasn't independently reviewed | 3 |
-| **L** — Low | Borrowed from an unrelated benchmark, a heavy generalizing assumption, a proxy not specific to mountain biking, or a figure that could not be traced back to the source cited beside it | 8 |
+| **L** — Low | Borrowed from an unrelated benchmark, a heavy generalizing assumption, a proxy not specific to mountain biking, or a figure that could not be traced back to the source cited beside it | 7 |
 
 **Verified** describes how the number was obtained (the study asked riders itself). It
 does not mean the row has been re-read against its source; *Known open items* lists
@@ -138,7 +138,7 @@ a survey, so some **Verified** rows have real limits, listed beside them.
 | West Virginia synthesis | Eades & Arbogast 2019 give a rounded rule of thumb, drawn from other places' studies and their own event surveys (pp.9–10) | The inputs are mostly mountain bike studies, and the authors list them |
 | Tucker County, WV | The same paper's surveys were taken at races and festivals, in more than one county, and it does not say how Tucker's were separated (Tables 9–10, p.10) | The authors did ask riders themselves |
 
-**Low — borrowed, assumed, or not traceable (8 rows)**
+**Low — borrowed, assumed, or not traceable (7 rows)**
 
 | Row | Why it is Low | What would move it up |
 |---|---|---|
@@ -146,8 +146,7 @@ a survey, so some **Verified** rows have real limits, listed beside them.
 | Duluth overnight, MN | Same study and same split. The nightly rate is calculated here from a yearly total | The survey's raw responses |
 | Keene, NH | It did survey riders, but the figure averages residents and visitors together, from 97 people who chose to respond, mostly local. It sits in the Non-local column without measuring visitors | A visitor-only average from the same survey |
 | Eastern Trail, ME | The original 2018 report is offline. The figure was read in a later compilation and is probably restated in 2024 dollars. Paved trail, all users | The 2018 report itself |
-| Pikes Peak overnight, CO | A desk estimate. The figure appears to be a 2000 state study's rate for overnight visitors to one resort town, raised for inflation. All cycling, not mountain biking | A local visitor survey |
-| Pikes Peak day trip, CO | Same report and same apparent source, raised for inflation. The $3 local figure's basis is on a page missing from the linked copy | A local survey |
+| Pikes Peak day trip, CO | Tour companies' prices, not riders' spending: a typical guided tour plus extras (p.18). All cycling, not mountain biking | A survey of day visitors |
 | James River, VA | Shivy & Suen 2017 borrowed a Virginia State Parks average (p.4). Not this park's visitors, and not mountain bikers | A survey of the park's own riders |
 | Bentonville, AR | The report applies the average spending of *all* Arkansas tourists to an estimated count of cyclists (pp.14–15), and its total does not match its own rate | A survey of visiting cyclists |
 
@@ -190,14 +189,16 @@ category sums.
   No later survey of Oakridge riders' spending turned up. Both Custer Gallatin rows cited
   the wrong page for the visitor figure (now pp.6–7 and p.7; no dollar amount changed).
   Keene moved from 2023 to 2024, its publication date.
+- **Pikes Peak: two figures removed, December 2026.** The copy linked before held only the
+  odd-numbered pages. A complete one, hosted by Medicine Wheel Trail Advocates, showed on
+  p.18 that $250 is a Colorado figure from 2000 converted to 2014 dollars, and $3 is the
+  cost of owning a bike per day ridden. Both are now under *Excluded*. The $110 day-trip
+  figure stays, tiered **Low**. The table went from 21 rows to 20. Anything quoted from this
+  tool for the $250 or the $3 needs updating.
 - **Not fully checked:** Eastern Trail (above).
   - **Keene:** its host refuses automated requests, so the report was read only in
     passages quoted by a search engine. They match the city's minutes on both figures.
     The page cite is still unconfirmed.
-  - **Pikes Peak, both rows:** no complete copy was found that could be opened. The linked
-    one holds only the odd-numbered pages. The $250 was traced to a likely origin, $179 a
-    night in a 2000 Colorado Department of Transportation study, also read only through a
-    search engine. The basis for the $3 local figure is still unread.
   - **West Virginia and Duluth** were read from copies hosted by American Trails and IMBA.
 - **Chequamegon / CAMBA.** The row comes from Hadley & Trechter 2020 (Table 1-3, p.16):
   **$200/day**, a mean, *expected* spending by non-local visitors, which the report's
@@ -235,12 +236,13 @@ as of when — year-of-study and present-day rates answer different questions.
 
 Named in the Sources tab, with reasons: Marquette MI (qualitative, no spending survey),
 Iowa 2025 (commuting focus, no isolated out-of-state MTB figure), Tasmania (relative
-figure only, in AUD), and the TPL Green Paper's own Coldwater appendix entry (could not
-be traced into the underlying Boozer et al. 2012 text). A gap beats a guess.
+figure only, in AUD), the TPL Green Paper's own Coldwater appendix entry (could not
+be traced into the underlying Boozer et al. 2012 text), and two Pikes Peak figures ($250
+overnight, borrowed from a 2000 Colorado study; $3 resident, a cost of bike ownership). A gap beats a guess.
 
 ## What this tool does not do
 
-- **It does not tell you what a rider will spend at your trail.** These are 21 figures
+- **It does not tell you what a rider will spend at your trail.** These are 20 figures
   from other places, in other years, measured different ways.
 - **It does not adjust for inflation.** Each figure is in its own study's dollars,
   2012–2023. Eastern Trail is the one row that could not be confirmed as such.
