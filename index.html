@@ -112,16 +112,22 @@
    script block at the bottom of this file. By the time that block runs the page
    has already painted, so a returning Neon visitor would get a frame of the default
    first. This does the minimum and applyTheme() redoes all of it properly on
-   init. It is deliberately registry-AGNOSTIC: applyTheme writes the id and the
-   light/dark scheme together as "id|scheme", so adding a fourth palette never
-   means editing this. An id that no longer exists simply matches no CSS block
+   init. It is deliberately registry-AGNOSTIC: rememberTheme writes the id and the
+   light/dark scheme together as "id|scheme|picked", so adding a palette never
+   means editing this.
+   "picked" means somebody clicked it. Until December 2026 the tool saved a theme
+   on every page load, so each visitor from when Ledger was the default had Ledger
+   stored without choosing it and never saw Daylight. An entry without "picked" is
+   therefore ignored if it is one of the two themes that have been the default;
+   Neon and Dusk never were, so an old entry for those was a real choice. An id that no longer exists simply matches no CSS block
    and :root (Daylight) paints, which is the right fallback anyway.
    The storage key string is duplicated in THEME_STORAGE_KEY below ON PURPOSE —
    this runs before that constant exists. Change one, change the other. ====== */
 (function(){
   try{
     var v=(localStorage.getItem("pmrStudiesTheme")||"").split("|");  // === THEME_STORAGE_KEY
-    if(/^[a-z0-9-]{1,24}$/.test(v[0])){
+    var autoSaved=v[2]!=="picked" && /^(ledger|daylight)$/.test(v[0]);
+    if(/^[a-z0-9-]{1,24}$/.test(v[0]) && !autoSaved){
       document.documentElement.setAttribute("data-theme",v[0]);
       document.documentElement.style.colorScheme = v[1]==="dark" ? "dark" : "light";
     }
@@ -1567,9 +1573,10 @@ const THEMES=[
 const DEFAULT_THEME="daylight";
 /* localStorage is a PREFERENCE store here and nothing else: the tool works
    identically with it empty, blocked or full of junk, which it will be inside a
-   third-party iframe on Safari. The stored value is "id|scheme" rather than
+   third-party iframe on Safari. The stored value is "id|scheme|picked" rather than
    just the id so the pre-paint shim in <head> can set both without knowing this
-   registry exists — see that shim's comment. The key string is duplicated
+   registry exists, and so a click can be told from an old automatic save — see
+   that shim's comment. Only a click writes it (rememberTheme). The key string is duplicated
    there ON PURPOSE. Change one, change the other. */
 const THEME_STORAGE_KEY="pmrStudiesTheme";
 
@@ -2376,10 +2383,10 @@ function renderSources(container){
 
 /* ── Theme ────────────────────────────────────────────────────────────────
    Everything here reads the THEMES registry; nothing knows a theme id by name.
-   An unknown id falls back to THEMES[0] rather than throwing or painting a
+   An unknown id falls back to DEFAULT_THEME rather than throwing or painting a
    half-applied palette. ──────────────────────────────────────────────────── */
 function applyTheme(id){
-  const t=THEMES.find(x=>x.id===id) || THEMES[0];
+  const t=THEMES.find(x=>x.id===id) || THEMES.find(x=>x.id===DEFAULT_THEME);
   document.documentElement.setAttribute("data-theme",t.id);
   // theme-color meta stays in step for the mobile browser chrome
   document.querySelector('meta[name="theme-color"]').setAttribute("content", t.paper);
@@ -2389,11 +2396,6 @@ function applyTheme(id){
   document.querySelectorAll(".themebtn").forEach(b=>{
     b.setAttribute("aria-pressed", String(b.dataset.themeId===t.id));
   });
-  // Stored as "id|scheme" for the pre-paint shim in <head>; see THEME_STORAGE_KEY.
-  try{ localStorage.setItem(THEME_STORAGE_KEY, t.id+"|"+t.scheme); }catch(e){
-    /* private mode, or blocked third-party storage in an iframe. The switch
-       still works for this visit; it just won't be remembered. */
-  }
   // Let the PMR wrapper page repaint its own background to match, so a dark
   // theme doesn't sit in a light frame. See tellParentTheme().
   tellParentTheme(t);
@@ -2408,11 +2410,22 @@ function tellParentTheme(t){
   if(window.parent===window) return;   // opened directly, not embedded
   try{ window.parent.postMessage({type:"pmr-theme", id:t.id, paper:t.paper}, "*"); }catch(e){}
 }
+/* Called ONLY from the switch, never on load. Saving on load would store the
+   default as if it had been chosen, and changing the default later would then
+   reach nobody who had already visited. That happened: see the shim in <head>. */
+function rememberTheme(id){
+  const t=THEMES.find(x=>x.id===id);
+  if(!t) return;
+  try{ localStorage.setItem(THEME_STORAGE_KEY, t.id+"|"+t.scheme+"|picked"); }catch(e){
+    /* private mode, or blocked third-party storage in an iframe. The switch
+       still works for this visit; it just won't be remembered. */
+  }
+}
+/* The shim in <head> has already read the stored choice and put it on <html>, so
+   the rule for what counts as a choice lives there and nowhere else. */
 function savedTheme(){
-  try{
-    const id=String(localStorage.getItem(THEME_STORAGE_KEY)||"").split("|")[0];
-    return THEMES.some(t=>t.id===id) ? id : DEFAULT_THEME;
-  }catch(e){ return DEFAULT_THEME; }
+  const id=document.documentElement.getAttribute("data-theme");
+  return THEMES.some(t=>t.id===id) ? id : DEFAULT_THEME;
 }
 function buildThemeSwitch(){
   const el=document.getElementById("themeSwitch");
@@ -2425,7 +2438,7 @@ function buildThemeSwitch(){
     `</button>`
   ).join("");
   el.querySelectorAll(".themebtn").forEach(b=>{
-    b.addEventListener("click",()=>applyTheme(b.dataset.themeId));
+    b.addEventListener("click",()=>{ applyTheme(b.dataset.themeId); rememberTheme(b.dataset.themeId); });
   });
 }
 function buildTierFilters(){

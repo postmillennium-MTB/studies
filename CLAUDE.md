@@ -142,7 +142,9 @@ tidy up reintroduces the bug.
   runs. Every other theme is a plain `[data-theme]` block after it and must state
   *every* variable itself, or it inherits Daylight's. Changing the default means
   moving that selector, moving the block, giving the old default a `[data-theme]`
-  selector, setting `DEFAULT_THEME`, and updating the `theme-color` meta.
+  selector, setting `DEFAULT_THEME`, and updating the `theme-color` meta. It also means
+  changing the starting color in the wrapper (`pmr-website/studies/index.html`, the
+  `theme-color` meta and the `html, body` background), or the PMR page flashes the old one.
 - **`--card-glow` is a transparent shadow, not `none`.** It sits inside
   comma-separated `box-shadow` lists, and `none` is illegal as a list item — it would
   kill the whole rule.
@@ -191,10 +193,16 @@ tidy up reintroduces the bug.
   tooltip.
 - **The theme buttons carry `data-theme-id`, not `data-theme`.** The palette blocks select on `[data-theme="…"]` with no element, so a button with that attribute repaints itself in that theme and its unselected label drops to 2.0:1 contrast.
 - **`.srcval` must not be `nowrap`.** A long range plus its badges pushed the Sources tab 45px sideways at 640px. Only the figure (`.srcnum`) is held whole.
-- **The theme preference is stored as `"id|scheme"`, not just the id.** That is what
+- **The theme preference is stored as `"id|scheme|picked"`, not just the id.** That is what
   lets the pre-paint shim in `<head>` set both the palette and the light/dark scheme
   without knowing the `THEMES` registry exists. The storage key string is duplicated
   in the shim on purpose; both sides say so.
+- **Only a click on the theme switch saves a theme (`rememberTheme`), never page load.** It
+  used to save on every load, so everyone who visited while Ledger was the default had
+  Ledger stored unasked, and the October 2026 change to Daylight never reached them. The
+  shim ignores an entry for `ledger` or `daylight` without `picked`. Someone who really did
+  pick Ledger before the fix has to pick it once more; the two cases look identical in
+  storage. If the default changes again, nothing needs adding to that rule.
 
 - **The bar value column is a fixed width (`--val-w`).** Each bar is a percentage of
   its own track, and the track is whatever the row has left after the value beside it.
