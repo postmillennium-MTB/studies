@@ -20,8 +20,11 @@ smoothing over the three things that make them hard to compare:
 2. **They vary enormously in rigor.** Some are direct rider surveys. Some are
    benchmarks borrowed wholesale from unrelated studies. Every row carries a
    confidence tier.
-3. **Most of them never measured locals at all.** 11 of the 15 MTB-specific entries
-   report no resident spending figure. That gap is the finding, not a data problem.
+3. **Most report no resident figure.** 10 of the 15 MTB-specific entries have no
+   resident spending figure. That is not the same as never asking: some of those
+   studies surveyed locals and printed no comparable number for them (Chattanooga
+   reports spending for visitors only; Duluth and Manti-La Sal give residents'
+   spending as yearly totals).
 
 ## Interface
 
@@ -32,7 +35,7 @@ smoothing over the three things that make them hard to compare:
 | **Show ranges** | Draws the high bound where a source gave a range instead of one number |
 | **Show study names** (Range view only) | A switch at the top of the Range chart (not in Filters). On by default from 640px wide up, off on a phone; off, a Range row shows only its unit until you point at it. On, every study is labelled at once, left-justified, as name · place (e.g. *Coldwater Bike Trail · Anniston, Alabama*): in a column beside the plot on a wide screen, on its own line above the dots on a phone |
 | **Confidence** chips | Show or hide each tier. **Low starts unticked**, so the tool opens showing Verified and Medium only; tick it to bring the Low rows back |
-| **View: Linear / Log / Range** (By Site) | **The tool opens on Range.**  **Linear** draws bars from $0 to $650. **Log** draws the same rows as dots on a log axis with gridlines (up to $800; it starts at **$20** while every figure shown is above that, and drops to $2 as soon as a lower one is shown, so a $3 dot is never drawn at $20 — the line above the chart says which); it is never drawn as bars, because a log axis has no zero. **Range** is the original Range plot: every figure from every study on one log axis, non-local above local, each reported range drawn as a dot, a line and a dot. Every dot always shows its unit; point at a row to see the study name (on a phone, tap a dot for the tooltip), or tick **Show study names** |
+| **View: Linear / Log / Range** (By Site) | **The tool opens on Range.**  **Linear** draws bars from $0 to $500. **Log** draws the same rows as dots on a log axis with gridlines (up to $800; it starts at **$20** while every figure shown is above that, and drops to $2 as soon as a lower one is shown, so a $3 dot is never drawn at $20 — the line above the chart says which); it is never drawn as bars, because a log axis has no zero. **Range** is the original Range plot: every figure from every study on one log axis, non-local above local, each reported range drawn as a dot, a line and a dot. Every dot always shows its unit; point at a row to see the study name (on a phone, tap a dot for the tooltip), or tick **Show study names** |
 | **By Site** tab | Paired non-local / local marks, one row per site, one shared dollar axis |
 | **Sources** tab | Why units aren't normalized (folded shut by default; it prints open), tier definitions (also folded; each of the three tiers is a switch that shows or hides its studies, the same switch as the chips in Filters), the citation table (each note folds behind *Show note*; *Show all notes* opens them), then two folded sections: studies held out for currency, and deliberate exclusions. Every study also has **The story** chevron: a short piece of background on the *place* (Anniston gets three paragraphs, so does Bentonville). It is background written from public sources, not a sourced figure, and is labeled as such |
 | **Theme switch** (top right) | Four palettes: **Daylight** (cool white, orange/blue — the most colorblind-safe; the default), **Ledger** (cream), **Neon** (1990s blacklight) and **Dusk** (warm dark, low glare). Swatches only on a phone, names from 760px up. Remembered per browser; the tool works fine if that storage is blocked |
@@ -84,7 +87,7 @@ bridge and the tool simply opens on its default tab.
 
 A solid bar is a single reported figure. Where a source gave a **range**, the bar is
 solid out to the low bound and hatched from there to the high bound — so GMUG's
-$329–$617 reads as a range, not as "$617".
+$263.41–$493.77 reads as a range, not as "$493.77".
 
 Bar length is comparable **within** a unit, not across units. Coldwater's $138.49/day
 and Custer Gallatin's $146.01/trip render as near-identical bars and are not the same
@@ -99,29 +102,40 @@ the green was the Local bar's green.
 
 | Tier | Meaning | Count |
 |---|---|---|
-| **V** — Verified | A primary study's own direct rider survey | 7 |
-| **M** — Medium | A blended/synthesis figure across trails, or reached only through a secondary compilation whose original study wasn't independently reviewed | 11 |
-| **L** — Low | Borrowed from an unrelated benchmark, a heavy generalizing assumption, a proxy not specific to mountain biking, or a figure that could not be traced back to the source cited beside it | 3 |
+| **V** — Verified | A primary study's own direct rider survey | 11 |
+| **M** — Medium | A blended/synthesis figure across trails, or reached only through a secondary compilation whose original study wasn't independently reviewed | 6 |
+| **L** — Low | Borrowed from an unrelated benchmark, a heavy generalizing assumption, a proxy not specific to mountain biking, or a figure that could not be traced back to the source cited beside it | 4 |
 
-The majority of this dataset is **Medium**, largely because the TPL Green Paper (2025)
-appendix is the only route to several site figures and those original reports have not
-been read directly. That is stated on every affected row rather than averaged away.
+**Verified** describes how the number was obtained (the study asked riders itself). It
+does not mean the row has been re-read against its source; *Known open items* lists
+which have not.
 
 Rows marked `calc` carry arithmetic performed on a figure the source printed (for
 example, dividing an annual total by trips per year). The row's note writes out the
 arithmetic and says why it was done: to put the figure on the same footing as the rows
 beside it, because the source printed no figure in that unit. Where a source printed no rate and none could be derived from its own
-numbers, the field is left empty rather than estimated.
+numbers, the field is left empty rather than estimated. The flag can sit on one column
+only: GMUG's visitor figures are printed by the report and its resident figures are
+category sums.
 
 ## Known open items
 
-- **Chequamegon / CAMBA is resolved.** It used to be tiered **Low** with
-  `PROVENANCE UNRESOLVED`: the $245.40/day read through the TPL Green Paper could not be
-  traced to anything, and it turns out that figure, and the Green Paper's two per-visit
-  numbers, appear nowhere in the original report. The row now comes from Hadley &
-  Trechter 2020 itself (Table 1-3, p.16): **$200/day**, a mean, *expected* spending by
-  non-local visitors, which the report's authors derived by dividing average trip
-  spending by days in the area (nights plus one). The row is **Verified**.
+- **Compilations restate dollars.** The TPL Green Paper converts every value to 2024
+  dollars. Kingdom Trails, Helena, GMUG and Manti-La Sal had been read through it and
+  were re-read from the original reports in December 2026. Kingdom Trails' old
+  $176–$190 matched the report's figures for a ski trail. Anything quoted from this
+  tool before then for those four rows needs updating.
+- **Eastern Trail is unconfirmed.** Its source report is no longer online. $242.35
+  converts back to exactly $194.00 in 2018 dollars, so it is probably stated in 2024
+  dollars. Tiered **Low**. A later study of the same trail was reported at $118/day.
+- **Not yet re-read against the source:** Oakridge, both West Virginia rows, both
+  Duluth rows, Keene, both Pikes Peak rows, Central Ohio, James River and Bentonville.
+- **Chequamegon / CAMBA.** The row comes from Hadley & Trechter 2020 (Table 1-3, p.16):
+  **$200/day**, a mean, *expected* spending by non-local visitors, which the report's
+  authors derived by dividing average trip spending by days in the area (nights plus
+  one). The $245.40/day once read through the TPL Green Paper was that $200 in 2024
+  dollars. The report's own counts disagree (n = 152 in the table header, up to 220 in
+  some lines; its appendix adds to $872 a trip, not $829).
 - **`yr` is publication year.** Four rows previously carried a different year than the
   citation beside them and were corrected to the cited year (WVU ×2 → 2019,
   Manti-La Sal → 2022, Bentonville → 2023). If any of those were deliberately recording
@@ -157,7 +171,8 @@ be traced into the underlying Boozer et al. 2012 text). A gap beats a guess.
 
 - **It does not tell you what a rider will spend at your trail.** These are 21 figures
   from other places, in other years, measured different ways.
-- **It does not adjust for inflation.** Figures are nominal, as published, 2012–2023.
+- **It does not adjust for inflation.** Each figure is in its own study's dollars,
+  2012–2023. Eastern Trail is the one row that could not be confirmed as such.
 - **It does not normalize units**, and resists doing so. Forcing everything to "per day"
   would require inventing an average trip length for studies that never reported one.
 - **It is not a substitute for a local survey.** Its best use is bounding a projection
@@ -168,7 +183,10 @@ be traced into the underlying Boozer et al. 2012 text). A gap beats a guess.
 The [ROI Calculator](https://postmillenniumrenaissance.com/roi/) takes a per-visitor
 spending assumption as an input. This tool is the evidence base behind that number.
 For reference, the median of the MTB-specific *per-day* non-local figures here is
-**$143.27** (n=5, range $90–$200).
+**$140.88** (n=6, range $72.28–$200, taking the low end where a study gives a range).
+Two of the six are weak inputs: the West Virginia synthesis is built partly from
+studies already in this table, and the Tucker County figure is race-day spending.
+Without them the median is about **$127** (n=4).
 
 ## Files in this repository
 
@@ -176,6 +194,7 @@ For reference, the median of the MTB-specific *per-day* non-local figures here i
 index.html              the tool — single file, zero dependencies, opens by double-click
 README.md               this file
 CLAUDE.md               conventions and traps for anyone (or anything) editing index.html
+LICENSE                 PolyForm Noncommercial 1.0.0; keep its Required Notice line
 favicon.ico             \
 favicon-32x32.png        }  referenced relatively; served from a github.io subpath
 apple-touch-icon.png    /

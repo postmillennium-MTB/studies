@@ -119,6 +119,7 @@ This tool's entire value is that it does not inflate certainty.
   as a second, differently-iconed link.** The citation must point where the number
   was actually read. The two documents did not get the same scrutiny and must never
   look interchangeable.
+- **Every figure is in the study's own dollars, and a compilation usually is not.** The TPL Green Paper restates everything to 2024 dollars (its footnote says so). Four rows carried those figures until December 2026, and one of them, Kingdom Trails, was a different trail's figure from the same report. Open the original before a row ships.
 - **Do not host study PDFs in this repo.** Copyright exposure on consultancy and
   university reports, and the credibility cost is worse than the legal one. Use
   Wayback snapshots — `archiveUrl` and `origArchiveUrl` are wired and take precedence
@@ -182,6 +183,8 @@ tidy up reintroduces the bug.
   width — and landed at x=-175, two thirds off-screen with the text sheared
   mid-word. Flipping alone is only safe while the viewport is far wider than the
   tooltip.
+- **The theme buttons carry `data-theme-id`, not `data-theme`.** The palette blocks select on `[data-theme="…"]` with no element, so a button with that attribute repaints itself in that theme and its unselected label drops to 2.0:1 contrast.
+- **`.srcval` must not be `nowrap`.** A long range plus its badges pushed the Sources tab 45px sideways at 640px. Only the figure (`.srcnum`) is held whole.
 - **The theme preference is stored as `"id|scheme"`, not just the id.** That is what
   lets the pre-paint shim in `<head>` set both the palette and the light/dark scheme
   without knowing the `THEMES` registry exists. The storage key string is duplicated
@@ -192,7 +195,7 @@ tidy up reintroduces the bug.
   With a value column that sized itself to its text, tracks measured 166–211px at 375px
   wide, so the same dollar amount drew up to ~27% longer or shorter depending on the
   row. The Log axis row reads the same `--lab-w` / `--val-w` so its ticks land over the
-  tracks. Widen the variable if a value overflows; never let the column size itself.
+  tracks. Widen the variable if a value overflows; never let the column size itself. A range with cents (GMUG, Helena) is wider than the phone column, so `barLine` puts a `<wbr>` after the dash, and on desktop the badges drop under the number.
 - **The Range view is SVG measured at render time, and the 22 is the card.** `renderRangeView` takes the panel's width minus 22 (the `.rangewrap` card's 10px padding and 1px border, both sides). Change that padding and change the 22. It redraws only when the width really changes (a rotation), not when a phone's address bar resizes its height; the tap targets are invisible 12px circles (half a row, so neighbours never overlap), drawn last inside each row so no label or dot paints over them.
 - **Every dot in the Range view shows its unit at all times; only the study NAME is hover-only.** The old Range tab's bare dots broke the rule that every value carries its unit, and hiding the name must not bring that back. The unit is its own `<text>` and the name (`.stripname`, via `fitName`) is a second one beyond it, so truncating the name can never drop the unit. Each row is one `<g class="striprow">` so that pointing at any part of it, not just the dot, reveals the name. There is deliberately no fade: it lags a cursor sweeping down the plot. The *Show study names* switch (`filterShowNames`) sits in the Range chart's own header (`namesToggleHtml()` / `wireNamesToggle()`), not the filter bar, so it exists only where it does anything and is rebuilt with every render. It defaults ON from `WIDE_MIN_PX` (640) up and OFF on a phone, decided once at load. On, it forces every name visible via a `shownames` class on the SVG, left-justified: a column beside the plot when the panel is wide enough (`NAME_COL_MIN_PLOT`), otherwise a name line above each row. Labels are `name · place` (`studyLabel()`, the `place` field on each row).
 - **Defaults live in four named places:** `DEFAULT_THEME` (Daylight), `DEFAULT_AXIS`
@@ -272,40 +275,50 @@ tidy up reintroduces the bug.
 
 ## Known open items
 
-**Data** — none of these figures has been verified against its source document;
-the sessions that built this could not open external PDFs.
+**Data** — read against the original document: Coldwater, both Custer Gallatin rows,
+Chattanooga, Kingdom Trails, CAMBA, Helena, GMUG, Manti-La Sal and Nelson–Tasman.
+**Not** read: Oakridge, both WVU rows, both Duluth rows, Keene, both Pikes Peak rows,
+Central Ohio, James River and Bentonville. Eastern Trail cannot be.
 
-- **Eastern Trail.** The row says $242.35/day; the Eastern Trail Alliance's own page
-  says $118/day across 251,978 users. Roughly 2×. Possibly all-users vs.
-  non-local-only, possibly a TPL transcription error. The highest-value thing to check.
-- **CAMBA is resolved.** The old $245.40/day (read through the TPL Green Paper) could
-  not be traced, and neither it nor the Green Paper's $1,107 and $1,017.18 per visit
-  appears anywhere in the original report (searched all 101 pages). The row now comes
-  from Hadley & Trechter 2020, Table 1-3, p.16: $200/day, a **mean** (the column is
-  "Ave/Day"), *expected* spending by non-local visitors (n = 152), which the authors
-  derived as average trip spending ÷ (nights + 1) (footnote 11). Tiered `V`. Do not
-  re-add the $245.40. If the Green Paper is used for another site, remember it has now
-  been wrong once.
-- **Manti-La Sal author list.** Cited as "Maples, Rehm & Bradley 2022"; Outdoor
-  Alliance names only Maples and Bradley. Unverified.
-- **Nelson–Tasman (BERL 2018) is the one row read against its source document.**
-  It is in `FOREIGN_SITES`, tiered `L`, held out of the charts. Its NZ$150/day is an
+- **Eastern Trail is unconfirmed, tiered `L`.** The 2018 Eastern Trail Alliance report the
+  Green Paper cites is offline (the Alliance rebuilt its site). $242.35 is $194.00 restated
+  from 2018 to 2024 dollars, to the cent, but the Green Paper's annual total multiplies
+  $242.35 by visits and by the inflation factor again, so which figure the report printed
+  cannot be told without it. The $118/day once noted here comes from a later (2021) Camoin
+  study, as reported by Mainebiz in 2022. The Alliance's old page has a Wayback snapshot:
+  `web.archive.org/web/20260317002308/https://www.easterntrail.org/the-economic-impact-of-the-eastern-trail/`
+  (not opened: the build environment cannot reach web.archive.org).
+- **CAMBA is resolved.** The old $245.40/day, read through the TPL Green Paper, is the
+  report's $200 restated from 2019 to 2024 dollars, and the Green Paper's $1,017.18 per
+  visit is the report's $829 the same way. The row comes from Hadley & Trechter 2020,
+  Table 1-3, p.16: $200/day, a **mean** (the column is "Ave/Day"), *expected* spending by
+  non-local visitors, which the authors derived as average trip spending ÷ (nights + 1)
+  (footnote 11). Tiered `V`. The table's own counts disagree (header n = 152, some lines
+  220; the appendix adds to $872, not $829), and the row's note says so.
+- **Helena comes from the revised edition** (Report 2018-02), whose Table 12 splits riders
+  from walkers. The first edition (2018-01) circulates too and has no such table.
+- **GMUG resident figures are category sums** (Tables 6A–6D), marked `calc:"lo"`. In the
+  Crested Butte visitor table the Camping line repeats the Fast food line exactly; the
+  report's $493.77 total includes it.
+- **Nelson–Tasman (BERL 2018)** is in `FOREIGN_SITES`, tiered `L`, held out of the charts. Its NZ$150/day is an
   unsourced analyst assumption, stated three times and never cited; it is per
   *visitor*, where the visitor count adds a non-riding partner for every other rider;
   and the report's "retained expenditure" is that same assumption applied to locals
   travelling *out* of the region, so it is not a resident-spending figure and `lo` is
   null. If more foreign studies are added, this is the row to model them on.
-- **Zero Wayback snapshots exist.** Every link is a live publisher URL carrying rot
+- **No `archiveUrl` is filled.** Every link is a live publisher URL carrying rot
   risk. `archiveUrl` / `origArchiveUrl` are wired and take precedence once populated.
+  Wayback already holds many of these documents, but not the CAMBA report: save that one.
 - **Five rows unlinked:** `pikes-overnight`, `pikes-daytrip`, `central-ohio`,
   `james-river`, `bentonville`.
 
 **Build**
 
-- **Stories hide with their rows.** The Sources table obeys the filters, so with the defaults (MTB studies only, Low off) the stories for every non-MTB row and every Low row — Bentonville, Keene, James River — are not reachable until the filters are widened. Considered and left as is: it matches every other table on the tab, and the "Showing N of 21" line says rows are hidden.
-- **No headline stat.** "11 of 15 MTB studies never surveyed locals" is the strongest
-  finding in the dataset and is currently only visible by scrolling past "not
-  reported" eleven times.
+- **Stories hide with their rows.** The Sources table obeys the filters, so with the defaults (MTB studies only, Low off) the stories for every non-MTB row and every Low row — Bentonville, Keene, James River, Eastern Trail — are not reachable until the filters are widened. Considered and left as is: it matches every other table on the tab, and the "Showing N of 21" line says rows are hidden.
+- **No headline stat.** "10 of 15 MTB entries report no resident spending figure" is the
+  strongest finding in the dataset and is currently only visible by scrolling past "not
+  reported" ten times. Do not word it "never surveyed locals": several of those studies
+  did, and printed no comparable figure.
 - **Accessibility.** The tabs are now a proper ARIA tab set (`aria-selected`,
   `role="tabpanel"`, roving `tabindex`, arrow/Home/End keys). What is still missing is
   keyboard access to the chart marks themselves — bars and dots open their tooltip on
