@@ -122,7 +122,9 @@ This tool's entire value is that it does not inflate certainty.
   was actually read. The two documents did not get the same scrutiny and must never
   look interchangeable.
 - **Check whose figure it is.** A report's literature review quotes other places' numbers. The Oakridge row carried a Jackson Hole, Wyoming survey as its own riders' for this reason, tiered `V`, with a note saying the opposite.
-- **Two numbers are a range only if the source says so.** Keene's $106 and $145 are without and with equipment; Central Ohio's old $22 high end was a meals-only average among buyers.
+- **Two numbers are a range only if the source says so.** Keene's $145 includes mountain bike equipment and its $106 does not; Central Ohio's old $22 high end was a meals-only average among buyers.
+- **A blend goes in the column most of its users belong to.** Where a source averages locals and visitors together, use the column the source says the majority belong to, and say in the note that it is a blend. Central Ohio and Keene are both in Local for this reason. Eastern Trail is the known exception: nothing says how many of its users are local.
+- **Write down the judgment calls.** A decision that moves, drops or re-reads a figure gets an entry in the README's "Decisions and why": the question, the evidence with page numbers, the options, the choice and what it costs.
 - **Every figure is in the study's own dollars, and a compilation usually is not.** The TPL Green Paper restates everything to 2024 dollars (its footnote says so). Four rows carried those figures until December 2026, and one of them, Kingdom Trails, was a different trail's figure from the same report. Open the original before a row ships.
 - **Do not host study PDFs in this repo.** Copyright exposure on consultancy and
   university reports, and the credibility cost is worse than the legal one. Use
@@ -280,7 +282,7 @@ tidy up reintroduces the bug.
 ## Known open items
 
 **Data** — every row has been checked against a document (December 2026). Not read in full:
-Eastern Trail (offline) and Keene (see below).
+Eastern Trail (offline).
 Page cites are the numbers printed on the page, not the PDF viewer's count: both Custer Gallatin rows had
 the wrong one.
 
@@ -290,13 +292,14 @@ the wrong one.
   the author's three riders a trip the annual totals are too large for a whole-trip rate. $52.24 is the
   mean of five of Table 3's seven rows (Jackson Hole and Whistler left out). A 2012 Linfield College
   survey covered one Oakridge event; only its $1.2 million total was found, no per-person figure.
-- **Keene's report has been read only through a search engine's text of it.** `scholars.unh.edu` answers
-  automated requests with a bot challenge; do not try to get round it. The passages give $106 (lodging,
-  travel, food) and $145 (with bike equipment) per person per visit, 97 responses, and a local majority.
-  The city's draft minutes of 13 December 2023 agree on both figures (keenenh.gov, file
-  `2023_2_14_bppac_agenda_0.pdf`), but the minutes disagree with each other on the share of Keene
-  residents (56.8% in November, about 90% in December). `pp.6–7` is unconfirmed. Whether an average of
-  residents and visitors belongs in Non-local is an open question.
+- **Keene** was read in full from a PDF Jon supplied in chat (December 2026); it is not in the repo and should not
+  be. `scholars.unh.edu` answers scripts with a bot challenge; do not try to get round it. $106 and $145 are on
+  p.6, the survey on pp.4–5. The cover names two authors (Smith, O'Leary); Bohannon, Levine and Rogers are the
+  advisory team (p.3), although the repository record lists all five as authors. There is no visitor-only average.
+  The infographic's 89.1% is "Keene residents/day trips" (p.5), so it is not the share of residents; the city's
+  November 2023 minutes give 56.8% for residents.
+  Moved from Non-local to Local in December 2026, Jon's decision: the report calls "an overwhelming majority" of
+  riders local (p.6). Reasoning in the README, "Decisions and why". Do not move it back without a visitor-only figure.
 - **Pikes Peak** (March 2015): one row, the $110 day trip, `L`. It links the complete copy on medwheel.org, which Jon supplied. That host
   refuses automated requests, so a script gets a 403; it is not a dead link. The pages were read from the same-named
   file Jon uploaded here and deleted on 17 September 2026, still in the git history:
@@ -352,9 +355,9 @@ the wrong one.
 **Build**
 
 - **Stories hide with their rows.** The Sources table obeys the filters, so with the defaults (MTB studies only, Low off) the stories for every non-MTB row and every Low row — Bentonville, Keene, James River, Eastern Trail, both Duluth rows and Pikes Peak — are not reachable until the filters are widened. Considered and left as is: it matches every other table on the tab, and the "Showing N of 20" line says rows are hidden.
-- **No headline stat.** "9 of 15 MTB entries report no resident spending figure" is the
+- **No headline stat.** "8 of 15 MTB entries report no resident spending figure" (a ninth, Keene, has only a blend) is the
   strongest finding in the dataset and is currently only visible by scrolling past "not
-  reported" nine times. Do not word it "never surveyed locals": several of those studies
+  reported" eight times. Do not word it "never surveyed locals": several of those studies
   did, and printed no comparable figure.
 - **Accessibility.** The tabs are now a proper ARIA tab set (`aria-selected`,
   `role="tabpanel"`, roving `tabindex`, arrow/Home/End keys). What is still missing is

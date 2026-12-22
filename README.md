@@ -20,8 +20,9 @@ smoothing over the three things that make them hard to compare:
 2. **They vary enormously in rigor.** Some are direct rider surveys. Some are
    benchmarks borrowed wholesale from unrelated studies. Every row carries a
    confidence tier.
-3. **Most report no resident figure.** 9 of the 15 MTB-specific entries have no
-   resident spending figure. That is not the same as never asking: some of those
+3. **Most report no resident figure.** 8 of the 15 MTB-specific entries have no
+   resident spending figure, and a ninth (Keene) has only a blend of mostly locals and
+   some visitors. That is not the same as never asking: some of those
    studies surveyed locals and printed no comparable number for them (Chattanooga
    reports spending for visitors only; Duluth and Manti-La Sal give residents'
    spending as yearly totals).
@@ -144,7 +145,7 @@ a survey, so some **Verified** rows have real limits, listed beside them.
 |---|---|---|
 | Duluth day visit, MN | Savolt 2017, an undergraduate capstone. Several spending lines are in an exact one-to-two ratio between day and overnight visitors, which looks like one average split in two (Figure 9, p.16). The per-trip rate is calculated here | The survey's raw responses |
 | Duluth overnight, MN | Same study and same split. The nightly rate is calculated here from a yearly total | The survey's raw responses |
-| Keene, NH | It did survey riders, but the figure averages residents and visitors together, from 97 people who chose to respond, mostly local. It sits in the Non-local column without measuring visitors | A visitor-only average from the same survey |
+| Keene, NH | It did survey riders, but the figure averages residents and visitors together (p.6), from 97 people who chose to respond. It sits under Local because most riders are local. The higher figure includes mountain bike equipment | Separate averages for residents and visitors. The report prints neither, so it would take the raw survey responses |
 | Eastern Trail, ME | The original 2018 report is offline. The figure was read in a later compilation and is probably restated in 2024 dollars. Paved trail, all users | The 2018 report itself |
 | Pikes Peak day trip, CO | Tour companies' prices, not riders' spending: a typical guided tour plus extras (p.18). All cycling, not mountain biking | A survey of day visitors |
 | James River, VA | Shivy & Suen 2017 borrowed a Virginia State Parks average (p.4). Not this park's visitors, and not mountain bikers | A survey of the park's own riders |
@@ -182,24 +183,19 @@ category sums.
   Both Duluth rows are **Low**: parts of the day and overnight totals look split between
   the groups, not measured. Both Pikes Peak rows are **Low** (a desk estimate) and dated
   2015. Bentonville shows $194 a visit instead of $97 a day, because the report's own
-  total does not fit its "two-day stay". Keene's $106 and $145 are without and with bike
-  equipment, not a low and a high.
+  total does not fit its "two-day stay". Keene's $145 includes mountain bike
+  equipment and its $106 does not; they are not a low and a high.
 - **Second check, December 2026.** Oakridge holds: every figure matches the source page,
   and the author's annual totals only work if the rate is per person per *night*, as shown.
   No later survey of Oakridge riders' spending turned up. Both Custer Gallatin rows cited
   the wrong page for the visitor figure (now pp.6–7 and p.7; no dollar amount changed).
   Keene moved from 2023 to 2024, its publication date.
-- **Pikes Peak: two figures removed, December 2026.** The copy linked before held only the
-  odd-numbered pages. A complete one, hosted by Medicine Wheel Trail Advocates, showed on
-  p.18 that $250 is a Colorado figure from 2000 converted to 2014 dollars, and $3 is the
-  cost of owning a bike per day ridden. Both are now under *Excluded*. The $110 day-trip
-  figure stays, tiered **Low**. The table went from 21 rows to 20. Anything quoted from this
-  tool for the $250 or the $3 needs updating.
-- **Not fully checked:** Eastern Trail (above).
-  - **Keene:** its host refuses automated requests, so the report was read only in
-    passages quoted by a search engine. They match the city's minutes on both figures.
-    The page cite is still unconfirmed.
-  - **West Virginia and Duluth** were read from copies hosted by American Trails and IMBA.
+- **Keene's report has now been read in full.** Both amounts and the unit are right. The page
+  cite was wrong (p.6, not pp.6–7), and so were the authors: Smith and O'Leary wrote it, and
+  the other three people credited before were advisers. It also moved from Non-local to
+  Local; see *Decisions and why*.
+- **Not fully checked:** Eastern Trail (above). The West Virginia and Duluth reports were
+  read from copies hosted by American Trails and IMBA.
 - **Chequamegon / CAMBA.** The row comes from Hadley & Trechter 2020 (Table 1-3, p.16):
   **$200/day**, a mean, *expected* spending by non-local visitors, which the report's
   authors derived by dividing average trip spending by days in the area (nights plus
@@ -212,6 +208,53 @@ category sums.
   a *survey* year, the fix is a separate `surveyYr` field, not a change to `yr`. Both
   Pikes Peak rows later moved from 2014 to 2015, the date on the report, and Keene from
   2023 to 2024.
+
+## Decisions and why
+
+Judgment calls that changed what the table shows: the question, the evidence, what was
+chosen and what it costs. Both were made in December 2026.
+
+### Keene: Local, not Non-local
+
+- **Question.** The report prints one average for everyone who rides at Keene. The table
+  has a Local column and a Non-local column. Which one?
+- **Evidence.** The report says "an overwhelming majority of Keene riders are local to the
+  area" (p.6). Its survey counts 89.1% as "Keene residents/day trips" and 83.3% as spending
+  nothing on lodging (p.5). It prints no average for residents alone or visitors alone.
+- **Options.** Leave it under Non-local with a warning; move it to Local; or drop the row.
+- **Decision.** Move it to Local. A mostly local average under Non-local reads as visitor
+  spending, and a warning in a note does not undo that. Dropping it would lose a real rider
+  survey. Central Ohio, also a mix, was already under Local for the same reason.
+- **The rule from here on.** A figure that averages locals and visitors goes in the column the
+  source says most of its users belong to, and its note says it is a blend.
+- **What it costs.** Keene has no visitor figure now. The Local figure still contains some
+  visitors, so residents alone probably spend less. The tier stays **Low**.
+- **Known exception.** Eastern Trail also averages all trail users and stays under Non-local.
+  The compilation it was read from does not say how many are local, and the original report
+  is offline, so there is no evidence to move it on.
+
+**Keene's $145 includes mountain bike equipment. Its $106 does not.** The $106 is lodging,
+travel and food; the $145 adds spending on equipment (p.6). They are two definitions of
+spending, not a low and a high estimate, even though the chart draws them as a range. Both
+are kept because the report prints both. For what a typical visit brings in, use $106: the
+report does not say what counts as equipment, and gear can last many visits.
+
+### Pikes Peak: two of three figures left out
+
+- **Question.** The report gives $250 for an overnight visitor, $110 for a day visitor and $3
+  for a resident. Does each one measure spending on a visit there?
+- **Evidence.** The copy linked before held only the odd-numbered pages. A complete one, hosted
+  by Medicine Wheel Trail Advocates, has the basis for all three on p.18. The $250 is a Colorado
+  figure from 2000 ($179 a night) converted to 2014 dollars. The $3 is the cost of owning a bike
+  spread over the days it is ridden. The $110 is what local tour companies charge, plus extras.
+- **Options.** Keep all three at Low; or keep only what was measured locally.
+- **Decision.** Keep the $110, tiered **Low**. Move the $250 and the $3 to *Excluded*, with the
+  reason. Even at Low, a figure on the chart gets read off and used.
+- **What it costs.** There is no overnight figure for Colorado Springs, the closest regional
+  comparison market. The table went from 21 rows to 20.
+
+Anything quoted from this tool for Keene as visitor spending, or for the Pikes Peak $250 or $3,
+needs updating.
 
 ## Held out of the charts — other currencies
 
