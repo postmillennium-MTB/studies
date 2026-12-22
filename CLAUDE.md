@@ -297,23 +297,20 @@ the wrong one.
   `2023_2_14_bppac_agenda_0.pdf`), but the minutes disagree with each other on the share of Keene
   residents (56.8% in November, about 90% in December). `pp.6–7` is unconfirmed. Whether an average of
   residents and visitors belongs in Non-local is an open question.
-- **Pikes Peak** (March 2015): both rows link the complete copy on medwheel.org, which Jon supplied. That host
+- **Pikes Peak** (March 2015): one row, the $110 day trip, `L`. It links the complete copy on medwheel.org, which Jon supplied. That host
   refuses automated requests, so a script gets a 403; it is not a dead link. The pages were read from the same-named
   file Jon uploaded here and deleted on 17 September 2026, still in the git history:
   `git show a9945c1:Economic-impact-of-bicycling-in-the-Pikes-Peak-Region.pdf` (page images, no text layer; do not
   put it back in the repo). The Trails and Open Space Coalition's copy, linked until December 2026, is a one-sided
   scan with odd pages only. **Before calling a source unavailable, check the history for deleted files.**
-  Both rows are `L`; p.18 gives the basis for all three figures:
-  - $250: $179 a night in Colorado in 2000 dollars, from an April 2000 study, converted to 2014 dollars. That
-    study (CDOT, "Bicycling and Walking in Colorado", technical report, read only through a search engine) says
-    the $179 is overnight visitors at one resort town, and $79 its average day visitor.
-  - $110: local bicycle tour companies' prices, $95 a tour plus $15. Business prices, all cycling, so `L`. Table
-    5.1 prints $2,646,000 for the line, but 22,400 × $110 is $2,464,000, and only that makes the table's own
-    total. A typo in the report; the rate stands.
-  - $3: $1 a use for a $540 bike kept ten years, plus $2 for a tune-up, accessories and clothing spread over 100
-    uses a year. A cost of ownership, not spending on a visit.
-  - The unmerged branch `claude/affectionate-ritchie-jcdtga` moved $250 and $3 to `EXCLUSIONS`. Its quotes from
-    p.18 are accurate. Not applied; Jon's call.
+  - $250 (overnight) and $3 (resident) moved to `EXCLUSIONS` in December 2026, Jon's decision. Do not add them
+    back. $250 is $179 a night in Colorado in 2000 dollars, converted (p.18); the 2000 study (CDOT, "Bicycling and
+    Walking in Colorado", technical report, read only through a search engine) says the $179 is overnight visitors
+    at one resort town. $3 is $1 a use for a $540 bike kept ten years, plus $2 for a tune-up, accessories and
+    clothing over 100 uses a year (p.18).
+  - $110 is local bicycle tour companies' prices, $95 a tour plus $15 (p.18). Business prices, all cycling, so `L`.
+    Table 5.1 prints $2,646,000 for the line, but 22,400 × $110 is $2,464,000, and only that makes the table's
+    own total. A typo in the report; the rate stands.
 - **Duluth** day and overnight gear, repair, ticket, retail and gas amounts stand in an exact 1:2 ratio
   (Figure 9, p.16), so both rows are `L`.
 - **Bentonville** contradicts itself: $194 "during a two-day stay", but its $25.0 million total over 65,000
@@ -354,7 +351,7 @@ the wrong one.
 
 **Build**
 
-- **Stories hide with their rows.** The Sources table obeys the filters, so with the defaults (MTB studies only, Low off) the stories for every non-MTB row and every Low row — Bentonville, Keene, James River, Eastern Trail, both Duluth and both Pikes Peak rows — are not reachable until the filters are widened. Considered and left as is: it matches every other table on the tab, and the "Showing N of 21" line says rows are hidden.
+- **Stories hide with their rows.** The Sources table obeys the filters, so with the defaults (MTB studies only, Low off) the stories for every non-MTB row and every Low row — Bentonville, Keene, James River, Eastern Trail, both Duluth rows and Pikes Peak — are not reachable until the filters are widened. Considered and left as is: it matches every other table on the tab, and the "Showing N of 20" line says rows are hidden.
 - **No headline stat.** "9 of 15 MTB entries report no resident spending figure" is the
   strongest finding in the dataset and is currently only visible by scrolling past "not
   reported" nine times. Do not word it "never surveyed locals": several of those studies
