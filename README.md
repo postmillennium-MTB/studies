@@ -146,8 +146,8 @@ a survey, so some **Verified** rows have real limits, listed beside them.
 | Duluth overnight, MN | Same study and same split. The nightly rate is calculated here from a yearly total | The survey's raw responses |
 | Keene, NH | It did survey riders, but the figure averages residents and visitors together, from 97 people who chose to respond, mostly local. It sits in the Non-local column without measuring visitors | A visitor-only average from the same survey |
 | Eastern Trail, ME | The original 2018 report is offline. The figure was read in a later compilation and is probably restated in 2024 dollars. Paved trail, all users | The 2018 report itself |
-| Pikes Peak overnight, CO | A desk estimate. The figure appears to be a 2000 state study's rate for overnight visitors to one resort town, raised for inflation. All cycling, not mountain biking | A local visitor survey |
-| Pikes Peak day trip, CO | Same report and same apparent source, raised for inflation. The $3 local figure's basis is on a page missing from the linked copy | A local survey |
+| Pikes Peak overnight, CO | A desk estimate. The figure is a 2000 statewide study's rate for overnight visitors, converted to 2014 dollars (p.18). Nothing was measured around Pikes Peak. All cycling, not mountain biking | A local visitor survey |
+| Pikes Peak day trip, CO | Tour companies' prices, not riders' spending: a typical guided tour plus extras (p.18). All cycling. The local figure is the cost of owning a bike spread over the days it is ridden, not spending on a visit | A survey of day visitors and residents |
 | James River, VA | Shivy & Suen 2017 borrowed a Virginia State Parks average (p.4). Not this park's visitors, and not mountain bikers | A survey of the park's own riders |
 | Bentonville, AR | The report applies the average spending of *all* Arkansas tourists to an estimated count of cyclists (pp.14–15), and its total does not match its own rate | A survey of visiting cyclists |
 
@@ -190,14 +190,14 @@ category sums.
   No later survey of Oakridge riders' spending turned up. Both Custer Gallatin rows cited
   the wrong page for the visitor figure (now pp.6–7 and p.7; no dollar amount changed).
   Keene moved from 2023 to 2024, its publication date.
+- **The missing Pikes Peak pages were found.** The linked copy holds only the odd-numbered
+  pages. A complete one gave the basis for all three figures (p.18): $250 is a 2000 statewide
+  figure converted to 2014 dollars, $110 is local tour companies' prices, and $3 is the
+  cost of owning a bike per day ridden. No amount or tier changed.
 - **Not fully checked:** Eastern Trail (above).
   - **Keene:** its host refuses automated requests, so the report was read only in
     passages quoted by a search engine. They match the city's minutes on both figures.
     The page cite is still unconfirmed.
-  - **Pikes Peak, both rows:** no complete copy was found that could be opened. The linked
-    one holds only the odd-numbered pages. The $250 was traced to a likely origin, $179 a
-    night in a 2000 Colorado Department of Transportation study, also read only through a
-    search engine. The basis for the $3 local figure is still unread.
   - **West Virginia and Duluth** were read from copies hosted by American Trails and IMBA.
 - **Chequamegon / CAMBA.** The row comes from Hadley & Trechter 2020 (Table 1-3, p.16):
   **$200/day**, a mean, *expected* spending by non-local visitors, which the report's

@@ -280,7 +280,7 @@ tidy up reintroduces the bug.
 ## Known open items
 
 **Data** — every row has been checked against a document (December 2026). Not read in full:
-Eastern Trail (offline), Keene (see below) and the even-numbered pages of the Pikes Peak report.
+Eastern Trail (offline) and Keene (see below).
 Page cites are the numbers printed on the page, not the PDF viewer's count: both Custer Gallatin rows had
 the wrong one.
 
@@ -297,17 +297,21 @@ the wrong one.
   `2023_2_14_bppac_agenda_0.pdf`), but the minutes disagree with each other on the share of Keene
   residents (56.8% in November, about 90% in December). `pp.6–7` is unconfirmed. Whether an average of
   residents and visitors belongs in Non-local is an open question.
-- **Pikes Peak** (March 2015): the linked copy is a one-sided scan, odd pages only, and no complete copy
-  that opens was found. Both rows are `L`.
-  - $250: the unmerged branch `claude/affectionate-ritchie-jcdtga` quotes p.18, from a copy on medwheel.org
-    (which refuses automated requests), as $179 a night in 2000 dollars from an April 2000 Colorado study. That
+- **Pikes Peak** (March 2015): the linked copy is a one-sided scan, odd pages only. The even pages that set the
+  figures (pp.14 and 18) have been read in a complete copy. It was uploaded here and deleted on 17 September 2026, and is still in the git history:
+  `git show a9945c1:Economic-impact-of-bicycling-in-the-Pikes-Peak-Region.pdf`. Read it from there; do not
+  put it back in the repo. It is page images with no text layer. **Before calling a source unavailable, check
+  the history for deleted files.** Both rows are `L`; p.18 gives the basis for all three figures:
+  - $250: $179 a night in Colorado in 2000 dollars, from an April 2000 study, converted to 2014 dollars. That
     study (CDOT, "Bicycling and Walking in Colorado", technical report, read only through a search engine) says
-    the $179 is overnight visitors at one resort town, and $79 its average day visitor. 250/179 and
-    110/79 are the same step.
-  - $3: the branch reads it as equipment cost spread over uses. Not confirmed.
-  - $110: the day-trip line prints $2,646,000, but 22,400 × $110 is $2,464,000, and only that makes the
-    table's own total. A typo in the report; the rate stands.
-  - The branch moved $250 and $3 to `EXCLUSIONS`. Not applied; Jon's call.
+    the $179 is overnight visitors at one resort town, and $79 its average day visitor.
+  - $110: local bicycle tour companies' prices, $95 a tour plus $15. Business prices, all cycling, so `L`. Table
+    5.1 prints $2,646,000 for the line, but 22,400 × $110 is $2,464,000, and only that makes the table's own
+    total. A typo in the report; the rate stands.
+  - $3: $1 a use for a $540 bike kept ten years, plus $2 for a tune-up, accessories and clothing spread over 100
+    uses a year. A cost of ownership, not spending on a visit.
+  - The unmerged branch `claude/affectionate-ritchie-jcdtga` moved $250 and $3 to `EXCLUSIONS`. Its quotes from
+    p.18 are accurate. Not applied; Jon's call.
 - **Duluth** day and overnight gear, repair, ticket, retail and gas amounts stand in an exact 1:2 ratio
   (Figure 9, p.16), so both rows are `L`.
 - **Bentonville** contradicts itself: $194 "during a two-day stay", but its $25.0 million total over 65,000
