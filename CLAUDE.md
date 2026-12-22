@@ -95,7 +95,7 @@ rested on the color.
 This tool's entire value is that it does not inflate certainty.
 
 - **Never invent a figure, and never invent a URL.** A row with no verified link
-  renders as plain text. Several rows are unlinked on purpose.
+  renders as plain text.
 - **Every figure traces to a page number in a named study**, or is marked `calc`
   with the arithmetic written out in its note **and the reason for it** (what the source
   printed instead, and why the conversion puts the row on the same footing as its
@@ -119,6 +119,8 @@ This tool's entire value is that it does not inflate certainty.
   as a second, differently-iconed link.** The citation must point where the number
   was actually read. The two documents did not get the same scrutiny and must never
   look interchangeable.
+- **Check whose figure it is.** A report's literature review quotes other places' numbers. The Oakridge row carried a Jackson Hole, Wyoming survey as its own riders' for this reason, tiered `V`, with a note saying the opposite.
+- **Two numbers are a range only if the source says so.** Keene's $106 and $145 are without and with equipment; Central Ohio's old $22 high end was a meals-only average among buyers.
 - **Every figure is in the study's own dollars, and a compilation usually is not.** The TPL Green Paper restates everything to 2024 dollars (its footnote says so). Four rows carried those figures until December 2026, and one of them, Kingdom Trails, was a different trail's figure from the same report. Open the original before a row ships.
 - **Do not host study PDFs in this repo.** Copyright exposure on consultancy and
   university reports, and the credibility cost is worse than the legal one. Use
@@ -207,7 +209,7 @@ tidy up reintroduces the bug.
 - **A story is background, never data.** It must not restate a dollar figure from the table (an edited row would then contradict its own story), and where public sources disagree (trail mileage, opening years) it says so or leaves the number out. It is always printed with `UI_TEXT.storyNote` so a reader can tell it from a sourced figure. Its links come from search results and were **not opened** when written (the build environment could not reach outside hosts), so click-test them before relying on one.
 - **`.srctable tr.storyrow[hidden]{display:none}` is load-bearing,** for the same reason as `.filterbody[hidden]`: `.srctable tr` sets `display:block` (phone) or `table-row` (desktop) and outranks the attribute. The story cell is `display:block` on the phone and `table-cell` (colspan 6) from 640px; it is a whole extra row, not text in the Site cell, because that column is ~150px wide on a desktop.
 - **`#range` is the Range view, `#log` is the Log view.** `#range` was briefly pointed at Log during Pass 2, which was wrong: existing links to it meant the two-lane plot.
-- **The Log and Range axes start at `LOG_AXIS_TIGHT_MIN` ($20) only while every shown figure is above it, and at `LOG_AXIS_MIN` ($2) otherwise.** `pickLogMin()` decides, once per render, from every figure in the shown rows (low and high bounds, both cohorts, whether or not ranges are displayed). `logPct()` clamps to the edge, so a $20 axis showing the $3 non-MTB rows would draw them at $20 — a silently wrong position. Never hard-code the tight start; the tick sets (`*_TIGHT`) must stay at or above it or their labels stack on the left edge. The chart says when the tight start is in force (`UI_TEXT.axisTight`). Linear is unaffected.
+- **The Log and Range axes start at `LOG_AXIS_TIGHT_MIN` ($15) only while every shown figure is above it, and at `LOG_AXIS_MIN` ($2) otherwise.** `pickLogMin()` decides, once per render, from every figure in the shown rows (low and high bounds, both cohorts, whether or not ranges are displayed). `logPct()` clamps to the edge, so a $15 axis showing the $3 non-MTB rows would draw them at $15 — a silently wrong position. Never hard-code the tight start; the tick sets (`*_TIGHT`) must stay at or above it or their labels stack on the left edge. The chart says when the tight start is in force (`UI_TEXT.axisTight`). Linear is unaffected.
 - **The Log axis draws dots, never bars.** A bar's length is its value from a baseline,
   and a log axis has no zero, so a log-scaled bar's length means nothing. Dots claim
   only a position, which is all a log axis can honestly give.
@@ -275,11 +277,25 @@ tidy up reintroduces the bug.
 
 ## Known open items
 
-**Data** — read against the original document: Coldwater, both Custer Gallatin rows,
-Chattanooga, Kingdom Trails, CAMBA, Helena, GMUG, Manti-La Sal and Nelson–Tasman.
-**Not** read: Oakridge, both WVU rows, both Duluth rows, Keene, both Pikes Peak rows,
-Central Ohio, James River and Bentonville. Eastern Trail cannot be.
+**Data** — every row has been checked against a document (December 2026). Not read in full:
+Eastern Trail (offline), Keene (see below) and the even-numbered pages of the Pikes Peak report.
 
+- **Oakridge** is the master's project's own estimate from other studies (Meltzer 2014, Table 4, p.33), tiered `M`.
+  It never surveyed riders. $83–$126 is Kaliszewski's Jackson Hole survey, quoted on p.31.
+- **Keene's report has not been read.** `scholars.unh.edu` answers automated requests with a bot
+  challenge; do not try to get round it. What $106 and $145 are comes from the city's draft minutes of
+  13 December 2023 (in the path committee agenda packet on keenenh.gov, file `2023_2_14_bppac_agenda_0.pdf`).
+  `pp.6–7` is unconfirmed. It averages residents and visitors together; whether it belongs in Non-local is an open question.
+- **Pikes Peak** (March 2015): the linked copy is a one-sided scan, odd pages only. Both rows are `L`.
+  The unmerged branch `claude/affectionate-ritchie-jcdtga` quotes p.18 from a copy on medwheel.org
+  (which refuses automated requests): $250 as a year-2000 statewide figure adjusted for inflation,
+  $3 as equipment cost spread over uses. It moved both to `EXCLUSIONS`. Not applied; Jon's call.
+- **Duluth** day and overnight gear, repair, ticket, retail and gas amounts stand in an exact 1:2 ratio
+  (Figure 9, p.16), so both rows are `L`.
+- **Bentonville** contradicts itself: $194 "during a two-day stay", but its total is 65,000 × $388.
+  The row shows $194/visit as printed.
+- **Publisher links that refuse scripts** (they may open fine in a browser): WVU, the Duluth repository
+  and Keene. WVU was read from American Trails' copy and Duluth from IMBA's.
 - **Eastern Trail is unconfirmed, tiered `L`.** The 2018 Eastern Trail Alliance report the
   Green Paper cites is offline (the Alliance rebuilt its site). $242.35 is $194.00 restated
   from 2018 to 2024 dollars, to the cent, but the Green Paper's annual total multiplies
@@ -309,15 +325,14 @@ Central Ohio, James River and Bentonville. Eastern Trail cannot be.
 - **No `archiveUrl` is filled.** Every link is a live publisher URL carrying rot
   risk. `archiveUrl` / `origArchiveUrl` are wired and take precedence once populated.
   Wayback already holds many of these documents, but not the CAMBA report: save that one.
-- **Five rows unlinked:** `pikes-overnight`, `pikes-daytrip`, `central-ohio`,
-  `james-river`, `bentonville`.
+- **Every row has a link.** Central Ohio's is a Headwaters Economics copy; MORPC's own was not found.
 
 **Build**
 
-- **Stories hide with their rows.** The Sources table obeys the filters, so with the defaults (MTB studies only, Low off) the stories for every non-MTB row and every Low row — Bentonville, Keene, James River, Eastern Trail — are not reachable until the filters are widened. Considered and left as is: it matches every other table on the tab, and the "Showing N of 21" line says rows are hidden.
-- **No headline stat.** "10 of 15 MTB entries report no resident spending figure" is the
+- **Stories hide with their rows.** The Sources table obeys the filters, so with the defaults (MTB studies only, Low off) the stories for every non-MTB row and every Low row — Bentonville, Keene, James River, Eastern Trail, both Duluth and both Pikes Peak rows — are not reachable until the filters are widened. Considered and left as is: it matches every other table on the tab, and the "Showing N of 21" line says rows are hidden.
+- **No headline stat.** "9 of 15 MTB entries report no resident spending figure" is the
   strongest finding in the dataset and is currently only visible by scrolling past "not
-  reported" ten times. Do not word it "never surveyed locals": several of those studies
+  reported" nine times. Do not word it "never surveyed locals": several of those studies
   did, and printed no comparable figure.
 - **Accessibility.** The tabs are now a proper ARIA tab set (`aria-selected`,
   `role="tabpanel"`, roving `tabindex`, arrow/Home/End keys). What is still missing is

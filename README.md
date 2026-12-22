@@ -20,7 +20,7 @@ smoothing over the three things that make them hard to compare:
 2. **They vary enormously in rigor.** Some are direct rider surveys. Some are
    benchmarks borrowed wholesale from unrelated studies. Every row carries a
    confidence tier.
-3. **Most report no resident figure.** 10 of the 15 MTB-specific entries have no
+3. **Most report no resident figure.** 9 of the 15 MTB-specific entries have no
    resident spending figure. That is not the same as never asking: some of those
    studies surveyed locals and printed no comparable number for them (Chattanooga
    reports spending for visitors only; Duluth and Manti-La Sal give residents'
@@ -30,12 +30,12 @@ smoothing over the three things that make them hard to compare:
 
 | Control | Effect |
 |---|---|
-| **Filters** (button) | Folds the controls below away. Shut by default on a phone, open from 640px up. The line under it always states what is filtered: *Showing 14 of 21 · MTB only · tiers V, M* |
+| **Filters** (button) | Folds the controls below away. Shut by default on a phone, open from 640px up. The line under it always states what is filtered: *Showing 12 of 21 · MTB only · tiers V, M* |
 | **MTB studies only** | Hides the 6 general-cycling / paved-trail comparison entries |
 | **Show ranges** | Draws the high bound where a source gave a range instead of one number |
 | **Show study names** (Range view only) | A switch at the top of the Range chart (not in Filters). On by default from 640px wide up, off on a phone; off, a Range row shows only its unit until you point at it. On, every study is labelled at once, left-justified, as name · place (e.g. *Coldwater Bike Trail · Anniston, Alabama*): in a column beside the plot on a wide screen, on its own line above the dots on a phone |
 | **Confidence** chips | Show or hide each tier. **Low starts unticked**, so the tool opens showing Verified and Medium only; tick it to bring the Low rows back |
-| **View: Linear / Log / Range** (By Site) | **The tool opens on Range.**  **Linear** draws bars from $0 to $500. **Log** draws the same rows as dots on a log axis with gridlines (up to $800; it starts at **$20** while every figure shown is above that, and drops to $2 as soon as a lower one is shown, so a $3 dot is never drawn at $20 — the line above the chart says which); it is never drawn as bars, because a log axis has no zero. **Range** is the original Range plot: every figure from every study on one log axis, non-local above local, each reported range drawn as a dot, a line and a dot. Every dot always shows its unit; point at a row to see the study name (on a phone, tap a dot for the tooltip), or tick **Show study names** |
+| **View: Linear / Log / Range** (By Site) | **The tool opens on Range.**  **Linear** draws bars from $0 to $500. **Log** draws the same rows as dots on a log axis with gridlines (up to $800; it starts at **$15** while every figure shown is above that, and drops to $2 as soon as a lower one is shown, so a $3 dot is never drawn at $20 — the line above the chart says which); it is never drawn as bars, because a log axis has no zero. **Range** is the original Range plot: every figure from every study on one log axis, non-local above local, each reported range drawn as a dot, a line and a dot. Every dot always shows its unit; point at a row to see the study name (on a phone, tap a dot for the tooltip), or tick **Show study names** |
 | **By Site** tab | Paired non-local / local marks, one row per site, one shared dollar axis |
 | **Sources** tab | Why units aren't normalized (folded shut by default; it prints open), tier definitions (also folded; each of the three tiers is a switch that shows or hides its studies, the same switch as the chips in Filters), the citation table (each note folds behind *Show note*; *Show all notes* opens them), then two folded sections: studies held out for currency, and deliberate exclusions. Every study also has **The story** chevron: a short piece of background on the *place* (Anniston gets three paragraphs, so does Bentonville). It is background written from public sources, not a sourced figure, and is labeled as such |
 | **Theme switch** (top right) | Four palettes: **Daylight** (cool white, orange/blue — the most colorblind-safe; the default), **Ledger** (cream), **Neon** (1990s blacklight) and **Dusk** (warm dark, low glare). Swatches only on a phone, names from 760px up. Remembered per browser; the tool works fine if that storage is blocked |
@@ -56,7 +56,7 @@ only layout that doesn't pan the page sideways (see `CLAUDE.md`).
 
 File → Print (or *Save as PDF*) from the open tab. The print layout is its own stylesheet and changes nothing on screen.
 
-- **What prints:** the tab you are on. The filter line (*Showing 14 of 21 · MTB only · tiers V, M*), the legend and the units caveat all print, so a page says what it is filtered to. The buttons, tabs, theme switch and Share do not.
+- **What prints:** the tab you are on. The filter line (*Showing 12 of 21 · MTB only · tiers V, M*), the legend and the units caveat all print, so a page says what it is filtered to. The buttons, tabs, theme switch and Share do not.
 - **Sources tab:** every note is opened for the print and closed again afterwards. Each source's web address is printed under its citation, since a link does nothing on paper. The table header repeats on each page, and each note runs full-width under its row.
 - **Colors:** all four themes print on white paper and keep their own title face and hue family, with colors re-tuned for ink. The two cohorts also differ in *lightness* (2.1:1 or more in every theme), so Local and Non-local stay distinct on a black-and-white printer. Every print color is at least 4.5:1 on white.
 - **Range view:** redrawn at page width while printing so its labels print at about 8.5pt rather than 7pt.
@@ -102,13 +102,13 @@ the green was the Local bar's green.
 
 | Tier | Meaning | Count |
 |---|---|---|
-| **V** — Verified | A primary study's own direct rider survey | 11 |
-| **M** — Medium | A blended/synthesis figure across trails, or reached only through a secondary compilation whose original study wasn't independently reviewed | 6 |
-| **L** — Low | Borrowed from an unrelated benchmark, a heavy generalizing assumption, a proxy not specific to mountain biking, or a figure that could not be traced back to the source cited beside it | 4 |
+| **V** — Verified | A primary study's own direct rider survey | 10 |
+| **M** — Medium | A blended/synthesis figure across trails, or reached only through a secondary compilation whose original study wasn't independently reviewed | 3 |
+| **L** — Low | Borrowed from an unrelated benchmark, a heavy generalizing assumption, a proxy not specific to mountain biking, or a figure that could not be traced back to the source cited beside it | 8 |
 
 **Verified** describes how the number was obtained (the study asked riders itself). It
 does not mean the row has been re-read against its source; *Known open items* lists
-which have not.
+the rows not fully checked.
 
 Rows marked `calc` carry arithmetic performed on a figure the source printed (for
 example, dividing an annual total by trips per year). The row's note writes out the
@@ -128,8 +128,24 @@ category sums.
 - **Eastern Trail is unconfirmed.** Its source report is no longer online. $242.35
   converts back to exactly $194.00 in 2018 dollars, so it is probably stated in 2024
   dollars. Tiered **Low**. A later study of the same trail was reported at $118/day.
-- **Not yet re-read against the source:** Oakridge, both West Virginia rows, both
-  Duluth rows, Keene, both Pikes Peak rows, Central Ohio, James River and Bentonville.
+- **Oakridge was wrong until December 2026.** The row showed $83–$126 a night as a
+  survey of Oakridge visitors. It is a Jackson Hole, Wyoming survey of all trail users
+  that the university project behind the row summarizes. The row now carries that
+  project's own estimate,
+  $47.84–$63.07, tiered **Medium**. Anything quoted from this tool for Oakridge needs
+  updating.
+- **Other rows changed in the same check.** Tucker County gained its $20 local figure.
+  Central Ohio's $3–$22 is now $3 (the $22 was a meals-only average among buyers).
+  Both Duluth rows are **Low**: parts of the day and overnight totals look split between
+  the groups, not measured. Both Pikes Peak rows are **Low** (a desk estimate) and dated
+  2015. Bentonville shows $194 a visit instead of $97 a day, because the report's own
+  total does not fit its "two-day stay". Keene's $106 and $145 are without and with bike
+  equipment, not a low and a high.
+- **Not fully checked:** Eastern Trail (above). Keene: the report's host refuses
+  automated requests, so what the two figures mean was read from the city's draft
+  minutes, and the page cite is unconfirmed. Both Pikes Peak rows: the linked copy holds
+  only the odd-numbered pages, so the basis for $250 and $3 was not read. The West
+  Virginia and Duluth reports were read from copies hosted by American Trails and IMBA.
 - **Chequamegon / CAMBA.** The row comes from Hadley & Trechter 2020 (Table 1-3, p.16):
   **$200/day**, a mean, *expected* spending by non-local visitors, which the report's
   authors derived by dividing average trip spending by days in the area (nights plus
@@ -139,7 +155,8 @@ category sums.
 - **`yr` is publication year.** Four rows previously carried a different year than the
   citation beside them and were corrected to the cited year (WVU ×2 → 2019,
   Manti-La Sal → 2022, Bentonville → 2023). If any of those were deliberately recording
-  a *survey* year, the fix is a separate `surveyYr` field, not a change to `yr`.
+  a *survey* year, the fix is a separate `surveyYr` field, not a change to `yr`. Both
+  Pikes Peak rows later moved from 2014 to 2015, the date on the report.
 
 ## Held out of the charts — other currencies
 
