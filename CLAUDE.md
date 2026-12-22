@@ -106,7 +106,9 @@ This tool's entire value is that it does not inflate certainty.
 - **`mtb` grades the study, not the place.** Bentonville is a famous mountain bike town and its row is `mtb:"n"`, because the figure was read from a study of all bicycling in Northwest Arkansas. If an MTB-specific figure for the same place is ever found in a source, it is a new row (`mtb:"y"`), not a change to this one.
 - **Tier honestly.** `conf` grades *how the number was obtained*, not how good the
   study or the trail is. Chattanooga is `V` on a narrow study; that is correct and
-  has been questioned once already.
+  has been questioned once already. The reason for every row's tier is written in the
+  README, under "Why each study sits in its tier": a new row, or a changed `conf`, needs
+  its line there too.
 - **Units are not normalized, and neither is currency.** Forcing everything to "per
   day" would require inventing an average trip length for studies that never reported
   one. Non-USD studies go in `FOREIGN_SITES` and are held out of the chart: the
@@ -279,20 +281,37 @@ tidy up reintroduces the bug.
 
 **Data** — every row has been checked against a document (December 2026). Not read in full:
 Eastern Trail (offline), Keene (see below) and the even-numbered pages of the Pikes Peak report.
+Page cites are the numbers printed on the page, not the PDF viewer's count: both Custer Gallatin rows had
+the wrong one.
 
 - **Oakridge** is the master's project's own estimate from other studies (Meltzer 2014, Table 4, p.33), tiered `M`.
   It never surveyed riders. $83–$126 is Kaliszewski's Jackson Hole survey, quoted on p.31.
-- **Keene's report has not been read.** `scholars.unh.edu` answers automated requests with a bot
-  challenge; do not try to get round it. What $106 and $145 are comes from the city's draft minutes of
-  13 December 2023 (in the path committee agenda packet on keenenh.gov, file `2023_2_14_bppac_agenda_0.pdf`).
-  `pp.6–7` is unconfirmed. It averages residents and visitors together; whether it belongs in Non-local is an open question.
-- **Pikes Peak** (March 2015): the linked copy is a one-sided scan, odd pages only. Both rows are `L`.
-  The unmerged branch `claude/affectionate-ritchie-jcdtga` quotes p.18 from a copy on medwheel.org
-  (which refuses automated requests): $250 as a year-2000 statewide figure adjusted for inflation,
-  $3 as equipment cost spread over uses. It moved both to `EXCLUSIONS`. Not applied; Jon's call.
+  Checked twice. Table 4 says "per person" without "per night", but Table 3 and p.32 say per night, and at
+  the author's three riders a trip the annual totals are too large for a whole-trip rate. $52.24 is the
+  mean of five of Table 3's seven rows (Jackson Hole and Whistler left out). A 2012 Linfield College
+  survey covered one Oakridge event; only its $1.2 million total was found, no per-person figure.
+- **Keene's report has been read only through a search engine's text of it.** `scholars.unh.edu` answers
+  automated requests with a bot challenge; do not try to get round it. The passages give $106 (lodging,
+  travel, food) and $145 (with bike equipment) per person per visit, 97 responses, and a local majority.
+  The city's draft minutes of 13 December 2023 agree on both figures (keenenh.gov, file
+  `2023_2_14_bppac_agenda_0.pdf`), but the minutes disagree with each other on the share of Keene
+  residents (56.8% in November, about 90% in December). `pp.6–7` is unconfirmed. Whether an average of
+  residents and visitors belongs in Non-local is an open question.
+- **Pikes Peak** (March 2015): the linked copy is a one-sided scan, odd pages only, and no complete copy
+  that opens was found. Both rows are `L`.
+  - $250: the unmerged branch `claude/affectionate-ritchie-jcdtga` quotes p.18, from a copy on medwheel.org
+    (which refuses automated requests), as $179 a night in 2000 dollars from an April 2000 Colorado study. That
+    study (CDOT, "Bicycling and Walking in Colorado", technical report, read only through a search engine) says
+    the $179 is overnight visitors at one resort town, and $79 its average day visitor. 250/179 and
+    110/79 are the same step.
+  - $3: the branch reads it as equipment cost spread over uses. Not confirmed.
+  - $110: the day-trip line prints $2,646,000, but 22,400 × $110 is $2,464,000, and only that makes the
+    table's own total. A typo in the report; the rate stands.
+  - The branch moved $250 and $3 to `EXCLUSIONS`. Not applied; Jon's call.
 - **Duluth** day and overnight gear, repair, ticket, retail and gas amounts stand in an exact 1:2 ratio
   (Figure 9, p.16), so both rows are `L`.
-- **Bentonville** contradicts itself: $194 "during a two-day stay", but its total is 65,000 × $388.
+- **Bentonville** contradicts itself: $194 "during a two-day stay", but its $25.0 million total over 65,000
+  visitors is about $385 each, twice that.
   The row shows $194/visit as printed.
 - **Publisher links that refuse scripts** (they may open fine in a browser): WVU, the Duluth repository
   and Keene. WVU was read from American Trails' copy and Duluth from IMBA's.

@@ -110,6 +110,50 @@ the green was the Local bar's green.
 does not mean the row has been re-read against its source; *Known open items* lists
 the rows not fully checked.
 
+### Why each study sits in its tier
+
+The tier answers one question: how did the study get its number? A weak survey is still
+a survey, so some **Verified** rows have real limits, listed beside them.
+
+**Verified — the study asked riders itself (10 rows)**
+
+| Row | Why it is Verified | What to know before using it |
+|---|---|---|
+| Coldwater Mountain, AL | Boozer & Self 2012 asked riders directly, in an online survey (pp.34–35) | Respondents chose to take part. The authors thought the result too high and used lower figures in their own projection |
+| Custer Gallatin – Bozeman/Big Sky, MT | Maples & Bradley 2018, a 2018 online survey of riders, visitors and residents averaged separately (pp.6–7, 13) | Excludes new-bike purchases |
+| Custer Gallatin – Other Areas, MT/SD | Same survey (pp.7, 14) | One average stands in for four areas. Visitor lines rest on 11 to 25 responses, and one area had none |
+| Chattanooga, TN | Bailey & Chandler 2022 surveyed riders at five trailheads and online (p.7) | A whole-trip total, not a daily rate. Visitors only |
+| Kingdom Trails, VT | Camoin Associates 2016, 1,036 survey responses from this network's users (p.9) | Mostly online, through the trail association's mailing list. Day and multi-day visits, not a low and a high |
+| Chequamegon / CAMBA, WI | Hadley & Trechter 2020 stopped riders at twelve trailheads (Table 1-3, p.16) | Spending riders *expected*, not receipts. The report's own counts disagree |
+| Helena, MT | Sage & Nickerson 2018 stopped trail users and reported riders separately from walkers (Table 12, p.16) | Two visitor groups, in-state and out-of-state, not a low and a high |
+| GMUG National Forests, CO | Maples & Bradley 2018, a 2018 online survey of riders (pp.5–7, 12–14) | The range runs across four areas. Resident figures are category averages added up here, because the report prints no total |
+| Manti-La Sal, UT | Maples, Rehm & Bradley 2022, a 2021 online survey of riders (Table 3, p.9) | Extreme values removed and retail capped by the authors. Visitors only |
+| Central Ohio, OH | Lindsey et al. 2015 asked trail users directly (p.14) | **Not mountain biking**: paved trails, all users. Verified describes the method only |
+
+**Medium — a blend, or not a clean survey of that trail's riders (3 rows)**
+
+| Row | Why it is not Verified | Why it is not Low |
+|---|---|---|
+| Oakridge, OR | Meltzer 2014 never surveyed riders there. The range is the author's estimate from other studies (pp.32–33) | It combines published studies with the working shown, and three of the five it averages are mountain bike figures. The high end is the weak part: a national-forest average for every activity |
+| West Virginia synthesis | Eades & Arbogast 2019 give a rounded rule of thumb, drawn from other places' studies and their own event surveys (pp.9–10) | The inputs are mostly mountain bike studies, and the authors list them |
+| Tucker County, WV | The same paper's surveys were taken at races and festivals, in more than one county, and it does not say how Tucker's were separated (Tables 9–10, p.10) | The authors did ask riders themselves |
+
+**Low — borrowed, assumed, or not traceable (8 rows)**
+
+| Row | Why it is Low | What would move it up |
+|---|---|---|
+| Duluth day visit, MN | Savolt 2017, an undergraduate capstone. Several spending lines are in an exact one-to-two ratio between day and overnight visitors, which looks like one average split in two (Figure 9, p.16). The per-trip rate is calculated here | The survey's raw responses |
+| Duluth overnight, MN | Same study and same split. The nightly rate is calculated here from a yearly total | The survey's raw responses |
+| Keene, NH | It did survey riders, but the figure averages residents and visitors together, from 97 people who chose to respond, mostly local. It sits in the Non-local column without measuring visitors | A visitor-only average from the same survey |
+| Eastern Trail, ME | The original 2018 report is offline. The figure was read in a later compilation and is probably restated in 2024 dollars. Paved trail, all users | The 2018 report itself |
+| Pikes Peak overnight, CO | A desk estimate. The figure appears to be a 2000 state study's rate for overnight visitors to one resort town, raised for inflation. All cycling, not mountain biking | A local visitor survey |
+| Pikes Peak day trip, CO | Same report and same apparent source, raised for inflation. The $3 local figure's basis is on a page missing from the linked copy | A local survey |
+| James River, VA | Shivy & Suen 2017 borrowed a Virginia State Parks average (p.4). Not this park's visitors, and not mountain bikers | A survey of the park's own riders |
+| Bentonville, AR | The report applies the average spending of *all* Arkansas tourists to an estimated count of cyclists (pp.14–15), and its total does not match its own rate | A survey of visiting cyclists |
+
+Nelson–Tasman, NZ (Sources tab only, not in the counts) is also **Low**: its daily rate is
+an analyst's assumption with no source given.
+
 Rows marked `calc` carry arithmetic performed on a figure the source printed (for
 example, dividing an annual total by trips per year). The row's note writes out the
 arithmetic and says why it was done: to put the figure on the same footing as the rows
@@ -141,11 +185,20 @@ category sums.
   2015. Bentonville shows $194 a visit instead of $97 a day, because the report's own
   total does not fit its "two-day stay". Keene's $106 and $145 are without and with bike
   equipment, not a low and a high.
-- **Not fully checked:** Eastern Trail (above). Keene: the report's host refuses
-  automated requests, so what the two figures mean was read from the city's draft
-  minutes, and the page cite is unconfirmed. Both Pikes Peak rows: the linked copy holds
-  only the odd-numbered pages, so the basis for $250 and $3 was not read. The West
-  Virginia and Duluth reports were read from copies hosted by American Trails and IMBA.
+- **Second check, December 2026.** Oakridge holds: every figure matches the source page,
+  and the author's annual totals only work if the rate is per person per *night*, as shown.
+  No later survey of Oakridge riders' spending turned up. Both Custer Gallatin rows cited
+  the wrong page for the visitor figure (now pp.6–7 and p.7; no dollar amount changed).
+  Keene moved from 2023 to 2024, its publication date.
+- **Not fully checked:** Eastern Trail (above).
+  - **Keene:** its host refuses automated requests, so the report was read only in
+    passages quoted by a search engine. They match the city's minutes on both figures.
+    The page cite is still unconfirmed.
+  - **Pikes Peak, both rows:** no complete copy was found that could be opened. The linked
+    one holds only the odd-numbered pages. The $250 was traced to a likely origin, $179 a
+    night in a 2000 Colorado Department of Transportation study, also read only through a
+    search engine. The basis for the $3 local figure is still unread.
+  - **West Virginia and Duluth** were read from copies hosted by American Trails and IMBA.
 - **Chequamegon / CAMBA.** The row comes from Hadley & Trechter 2020 (Table 1-3, p.16):
   **$200/day**, a mean, *expected* spending by non-local visitors, which the report's
   authors derived by dividing average trip spending by days in the area (nights plus
@@ -156,7 +209,8 @@ category sums.
   citation beside them and were corrected to the cited year (WVU ×2 → 2019,
   Manti-La Sal → 2022, Bentonville → 2023). If any of those were deliberately recording
   a *survey* year, the fix is a separate `surveyYr` field, not a change to `yr`. Both
-  Pikes Peak rows later moved from 2014 to 2015, the date on the report.
+  Pikes Peak rows later moved from 2014 to 2015, the date on the report, and Keene from
+  2023 to 2024.
 
 ## Held out of the charts — other currencies
 
