@@ -190,8 +190,9 @@ category sums.
   No later survey of Oakridge riders' spending turned up. Both Custer Gallatin rows cited
   the wrong page for the visitor figure (now pp.6–7 and p.7; no dollar amount changed).
   Keene moved from 2023 to 2024, its publication date.
-- **The missing Pikes Peak pages were found.** The linked copy holds only the odd-numbered
-  pages. A complete one gave the basis for all three figures (p.18): $250 is a 2000 statewide
+- **The missing Pikes Peak pages were found.** The copy linked before held only the
+  odd-numbered pages. Both rows now link a complete one, hosted by Medicine Wheel Trail
+  Advocates, which gives the basis for all three figures (p.18): $250 is a 2000 statewide
   figure converted to 2014 dollars, $110 is local tour companies' prices, and $3 is the
   cost of owning a bike per day ridden. No amount or tier changed.
 - **Not fully checked:** Eastern Trail (above).

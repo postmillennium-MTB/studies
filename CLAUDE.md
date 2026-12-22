@@ -297,11 +297,13 @@ the wrong one.
   `2023_2_14_bppac_agenda_0.pdf`), but the minutes disagree with each other on the share of Keene
   residents (56.8% in November, about 90% in December). `pp.6–7` is unconfirmed. Whether an average of
   residents and visitors belongs in Non-local is an open question.
-- **Pikes Peak** (March 2015): the linked copy is a one-sided scan, odd pages only. The even pages that set the
-  figures (pp.14 and 18) have been read in a complete copy. It was uploaded here and deleted on 17 September 2026, and is still in the git history:
-  `git show a9945c1:Economic-impact-of-bicycling-in-the-Pikes-Peak-Region.pdf`. Read it from there; do not
-  put it back in the repo. It is page images with no text layer. **Before calling a source unavailable, check
-  the history for deleted files.** Both rows are `L`; p.18 gives the basis for all three figures:
+- **Pikes Peak** (March 2015): both rows link the complete copy on medwheel.org, which Jon supplied. That host
+  refuses automated requests, so a script gets a 403; it is not a dead link. The pages were read from the same-named
+  file Jon uploaded here and deleted on 17 September 2026, still in the git history:
+  `git show a9945c1:Economic-impact-of-bicycling-in-the-Pikes-Peak-Region.pdf` (page images, no text layer; do not
+  put it back in the repo). The Trails and Open Space Coalition's copy, linked until December 2026, is a one-sided
+  scan with odd pages only. **Before calling a source unavailable, check the history for deleted files.**
+  Both rows are `L`; p.18 gives the basis for all three figures:
   - $250: $179 a night in Colorado in 2000 dollars, from an April 2000 study, converted to 2014 dollars. That
     study (CDOT, "Bicycling and Walking in Colorado", technical report, read only through a search engine) says
     the $179 is overnight visitors at one resort town, and $79 its average day visitor.
@@ -317,7 +319,7 @@ the wrong one.
 - **Bentonville** contradicts itself: $194 "during a two-day stay", but its $25.0 million total over 65,000
   visitors is about $385 each, twice that.
   The row shows $194/visit as printed.
-- **Publisher links that refuse scripts** (they may open fine in a browser): WVU, the Duluth repository
+- **Links that refuse scripts** (they may open fine in a browser): WVU, the Duluth repository, medwheel.org
   and Keene. WVU was read from American Trails' copy and Duluth from IMBA's.
 - **Eastern Trail is unconfirmed, tiered `L`.** The 2018 Eastern Trail Alliance report the
   Green Paper cites is offline (the Alliance rebuilt its site). $242.35 is $194.00 restated
