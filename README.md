@@ -144,7 +144,7 @@ a survey, so some **Verified** rows have real limits, listed beside them.
 |---|---|---|
 | Duluth day visit, MN | Savolt 2017, an undergraduate capstone. Several spending lines are in an exact one-to-two ratio between day and overnight visitors, which looks like one average split in two (Figure 9, p.16). The per-trip rate is calculated here | The survey's raw responses |
 | Duluth overnight, MN | Same study and same split. The nightly rate is calculated here from a yearly total | The survey's raw responses |
-| Keene, NH | It did survey riders, but the figure averages residents and visitors together, from 97 people who chose to respond, mostly local. It sits in the Non-local column without measuring visitors | A visitor-only average from the same survey |
+| Keene, NH | It did survey riders, but the figure averages residents and visitors together (p.6), from 97 people who chose to respond, 89.1% of them residents or on day trips (p.5). It sits in the Non-local column without measuring visitors | A visitor-only average. The report prints none, so it would take the raw survey responses |
 | Eastern Trail, ME | The original 2018 report is offline. The figure was read in a later compilation and is probably restated in 2024 dollars. Paved trail, all users | The 2018 report itself |
 | Pikes Peak day trip, CO | Tour companies' prices, not riders' spending: a typical guided tour plus extras (p.18). All cycling, not mountain biking | A survey of day visitors |
 | James River, VA | Shivy & Suen 2017 borrowed a Virginia State Parks average (p.4). Not this park's visitors, and not mountain bikers | A survey of the park's own riders |
@@ -189,17 +189,17 @@ category sums.
   No later survey of Oakridge riders' spending turned up. Both Custer Gallatin rows cited
   the wrong page for the visitor figure (now pp.6–7 and p.7; no dollar amount changed).
   Keene moved from 2023 to 2024, its publication date.
+- **Keene's report has now been read in full.** Both figures and the unit are right. The page
+  cite was wrong (p.6, not pp.6–7), and so were the authors: Smith and O'Leary wrote it, and
+  the other three people credited before were advisers.
 - **Pikes Peak: two figures removed, December 2026.** The copy linked before held only the
   odd-numbered pages. A complete one, hosted by Medicine Wheel Trail Advocates, showed on
   p.18 that $250 is a Colorado figure from 2000 converted to 2014 dollars, and $3 is the
   cost of owning a bike per day ridden. Both are now under *Excluded*. The $110 day-trip
   figure stays, tiered **Low**. The table went from 21 rows to 20. Anything quoted from this
   tool for the $250 or the $3 needs updating.
-- **Not fully checked:** Eastern Trail (above).
-  - **Keene:** its host refuses automated requests, so the report was read only in
-    passages quoted by a search engine. They match the city's minutes on both figures.
-    The page cite is still unconfirmed.
-  - **West Virginia and Duluth** were read from copies hosted by American Trails and IMBA.
+- **Not fully checked:** Eastern Trail (above). The West Virginia and Duluth reports were
+  read from copies hosted by American Trails and IMBA.
 - **Chequamegon / CAMBA.** The row comes from Hadley & Trechter 2020 (Table 1-3, p.16):
   **$200/day**, a mean, *expected* spending by non-local visitors, which the report's
   authors derived by dividing average trip spending by days in the area (nights plus

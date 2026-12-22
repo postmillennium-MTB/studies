@@ -280,7 +280,7 @@ tidy up reintroduces the bug.
 ## Known open items
 
 **Data** — every row has been checked against a document (December 2026). Not read in full:
-Eastern Trail (offline) and Keene (see below).
+Eastern Trail (offline).
 Page cites are the numbers printed on the page, not the PDF viewer's count: both Custer Gallatin rows had
 the wrong one.
 
@@ -290,13 +290,14 @@ the wrong one.
   the author's three riders a trip the annual totals are too large for a whole-trip rate. $52.24 is the
   mean of five of Table 3's seven rows (Jackson Hole and Whistler left out). A 2012 Linfield College
   survey covered one Oakridge event; only its $1.2 million total was found, no per-person figure.
-- **Keene's report has been read only through a search engine's text of it.** `scholars.unh.edu` answers
-  automated requests with a bot challenge; do not try to get round it. The passages give $106 (lodging,
-  travel, food) and $145 (with bike equipment) per person per visit, 97 responses, and a local majority.
-  The city's draft minutes of 13 December 2023 agree on both figures (keenenh.gov, file
-  `2023_2_14_bppac_agenda_0.pdf`), but the minutes disagree with each other on the share of Keene
-  residents (56.8% in November, about 90% in December). `pp.6–7` is unconfirmed. Whether an average of
-  residents and visitors belongs in Non-local is an open question.
+- **Keene** was read in full from a PDF Jon supplied in chat (December 2026); it is not in the repo and should not
+  be. `scholars.unh.edu` answers scripts with a bot challenge; do not try to get round it. $106 and $145 are on
+  p.6, the survey on pp.4–5. The cover names two authors (Smith, O'Leary); Bohannon, Levine and Rogers are the
+  advisory team (p.3), although the repository record lists all five as authors. There is no visitor-only average.
+  The infographic's 89.1% is "Keene residents/day trips" (p.5), so it is not the share of residents; the city's
+  November 2023 minutes give 56.8% for residents.
+  **Open question:** the row sits in Non-local, but the report calls "an overwhelming majority" of riders local
+  (p.6). Central Ohio, also a blend, sits in Local for exactly that reason. Jon's call.
 - **Pikes Peak** (March 2015): one row, the $110 day trip, `L`. It links the complete copy on medwheel.org, which Jon supplied. That host
   refuses automated requests, so a script gets a 403; it is not a dead link. The pages were read from the same-named
   file Jon uploaded here and deleted on 17 September 2026, still in the git history:
