@@ -310,7 +310,7 @@ Without them the median is about **$127** (n=4).
 index.html              the tool — single file, zero dependencies, opens by double-click
 README.md               this file
 CLAUDE.md               conventions and traps for anyone (or anything) editing index.html
-LICENSE                 PolyForm Noncommercial 1.0.0; keep its Required Notice line
+LICENSE                 All rights reserved; keep its first line
 favicon.ico             \
 favicon-32x32.png        }  referenced relatively; served from a github.io subpath
 apple-touch-icon.png    /
@@ -334,11 +334,11 @@ The file's own header comment is a file map. Read it before editing.
 Compiled by Jon Lontai for Post Millennium Renaissance.
 Underlying figures belong to their cited authors and publishers.
 
-Copyright (c) 2026 Post Millennium Renaissance (https://www.postmillenniumrenaissance.com).
+© 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered.
 
-Released under the [PolyForm Noncommercial License 1.0.0](LICENSE). In short: free to use, copy, modify and share for any noncommercial purpose, including personal use, research, education, and use by charities, environmental-protection organizations and government institutions. Commercial use needs a separate license; ask through postmillenniumrenaissance.com. Copies must keep the `Required Notice:` line in `LICENSE`. The license text controls over this summary.
+Earlier copies: versions of this repository published before this notice were offered under the PolyForm Noncommercial License 1.0.0. Copies already obtained under that license keep the rights it gave them. See [LICENSE](LICENSE).
 
-Facts, figures and quotations taken from third-party studies and sources remain the property of their authors. This license covers only this project's own code, selection and arrangement of material, and original text. Third-party components keep their own licenses.
+Facts, figures and quotations taken from third-party studies and sources remain the property of their authors. This notice covers only this project's own code, selection and arrangement of material, and original text. Third-party components keep their own licenses.
 
 ## Contact and corrections
 
