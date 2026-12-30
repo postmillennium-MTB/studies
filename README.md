@@ -42,7 +42,7 @@ smoothing over the three things that make them hard to compare:
 | **Theme switch** (top right) | Four palettes: **Daylight** (cool white, orange/blue — the most colorblind-safe; the default), **Ledger** (cream), **Neon** (1990s blacklight) and **Dusk** (warm dark, low glare). Swatches only on a phone, names from 760px up. A theme you click is remembered per browser; until you click one, the tool opens on Daylight. It works fine if that storage is blocked |
 | **Share** (top right) | Copies or hands off the **PMR** URL, with the tab you are on appended |
 | **Print** (top right, printer icon) | Opens the browser's print dialog, which is also *Save as PDF*. Separate from Share. Notes are opened and the Range chart is resized for the page automatically; see *Printing and PDF* below. On a 320px phone the top bar wraps to two rows to fit it |
-| **← PMR** (top left) | Back to the site. `target="_top"`, so it escapes the embed |
+| **PMR logo** (top left) | Back to the site. `target="_top"`, so it escapes the embed. It can be switched back to the old text link; see *Switching the corner logo* below |
 
 Hover or tap any bar or dot for the full citation and caveat.
 
@@ -52,6 +52,21 @@ visitors** and **Local residents** — with the same swatch, unit badge and
 depends on having read the chart first. On a phone each study stacks into a
 labelled card instead of a six-column table, which reads better and is also the
 only layout that doesn't pan the page sideways (see `CLAUDE.md`).
+
+### Switching the corner logo
+
+In `index.html`, search for **CORNER LOGO SETTING**. The line just below that note has two
+words you can change:
+
+| Word | Choices |
+|---|---|
+| `data-logo` | `"script"` shows the script PMR logo. `"text"` brings back the old text link (*← Post Millennium Renaissance*, or *← PMR* on a phone), exactly as it was |
+| `data-logo-color` | `"orange"`, or `"slate"` for each theme's quiet grey. It has no effect on the text link |
+
+Change the word between the quotes and commit. Nothing else has to change.
+
+The orange is close to the color used for out-of-town visitors in Daylight and Ledger.
+Slate avoids that, and is quieter.
 
 ### Printing and PDF
 

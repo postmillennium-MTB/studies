@@ -18,7 +18,8 @@
                                      "Neon" (1990s blacklight) and "Dusk" (warm
                                      low-glare dark). One CSS block each, driven
                                      by the THEMES registry below.
-    · BASE + LAYOUT ............... body, utility bar, masthead, wrap, tab nav
+    · BASE + LAYOUT ............... body, utility bar (with the corner logo),
+                                     masthead, wrap, tab nav
     · CHART ELEMENTS .............. bars, dots, unit badges, tooltip, legend
     · CONTROLS .................... MTB-only toggle, reported-ranges toggle,
                                      theme switch, share button, print button
@@ -73,6 +74,9 @@
                        block. Nothing else — not even the pre-paint shim.
   TO CHANGE THE DEFAULT THEME: see the specificity note in the CSS THEME section
                        before touching this — order matters there.
+  TO SWITCH THE CORNER LOGO: search for "CORNER LOGO SETTING". One word there
+                       swaps the script PMR logo for the old text link, and
+                       one word sets its color.
   A THEME'S TITLE FACE: --head-font in its CSS block. The default (Daylight)
                        sets a heavy sans and the Ledger a serif; a theme that
                        sets nothing inherits the default's.
@@ -177,6 +181,7 @@
   --line:#bcc8d4;
   --card:#ffffff;
   --accent:#3a4651;
+  --logo-orange:#ae4d16; /* the corner logo when set to "orange"; see .pmr-script. Each theme states its own */
   --nonlocal:#b4430a;
   --local:#0a5aa8;
   --nonlocal-soft:#f1c6ad;
@@ -219,6 +224,7 @@
   --card:#fffaf2;        /* card background, slightly lighter than paper */
   --accent:#8a5a2b;      /* decorative chrome only — never a data value. tagline,
                             focus rings, active tab underline, header rule */
+  --logo-orange:#ae4d16;
   /* Side colors carry MEANING (non-local vs local) so they stay fixed across
      any future theme, same as the wheel widget's --a/--b convention. */
   --nonlocal:#b5482a;    /* rust — non-local / out-of-town spending */
@@ -297,6 +303,7 @@
                             Ledger's brown. Deliberately NOT magenta or cyan:
                             both of those carry data meaning in this theme, and
                             the accent must never read as a result. */
+  --logo-orange:#f0864a;   /* brighter: the light themes' orange is only 3.6:1 on this ground */
   --nonlocal:#ff2d95;    /* hot magenta — non-local / out-of-town (warm) */
   --local:#00e5ff;       /* cyan — local / resident (cool) */
   /* The -soft pair is the second stripe of the hatched "reported range"
@@ -349,6 +356,7 @@
   --line:#4d4840;
   --card:#262420;
   --accent:#e2d6bd;
+  --logo-orange:#f0864a;
   --nonlocal:#ffb347;
   --local:#5ab0ff;
   --nonlocal-soft:#6a4818;
@@ -401,6 +409,27 @@ a{color:var(--accent)}
 /* Mobile-first: the short mark is the base, and the full name appears only once
    there is room for it beside the switch and the share button. */
 .pmr-full{display:none}
+
+/* ── Corner logo — the script "PMR" that can stand in for the text link ──────
+   Which one shows, and its color, are the two words on the link itself: search
+   for "CORNER LOGO SETTING" in the markup. It is done with attributes and CSS,
+   not JavaScript, so the right one is there on the first paint. Any value other
+   than "script" shows the text link, whose rules above are untouched.
+   COLOR: "slate" is just the text link's own quiet ink (--ink-soft), so it needs
+   no rule here. "orange" is --logo-orange, which each theme states for itself.
+   The orange sits close to the out-of-town data color in Daylight and Ledger;
+   that is the cost of choosing it.
+   SIZE: the link takes whatever width the right-hand buttons leave on a phone, so
+   the two stay on one row. 272px is those buttons (260) plus the bar's gap (10)
+   and 2 to spare: add a button or a theme and this number has to grow with it.
+   Under 355px the buttons drop to their own row anyway, so the logo stops
+   shrinking there. ─────────────────────────────────────────────────────────── */
+.pmr-script{display:none}
+.pmr-link[data-logo="script"]{width:clamp(57px,100% - 272px,130px);padding:0}
+.pmr-link[data-logo="script"]>*{display:none}
+.pmr-link[data-logo="script"]>.pmr-script{display:block;width:100%;height:auto}
+@media(max-width:354px){.pmr-link[data-logo="script"]{width:90px}}
+.pmr-link[data-logo="script"][data-logo-color="orange"]:not(:hover){color:var(--logo-orange)}
 
 /* ── Theme switch — BUILT FROM THE `THEMES` REGISTRY by buildThemeSwitch() ──
    Two segments today, N if a third palette is ever added, with no markup here
@@ -1099,9 +1128,23 @@ footer a:hover{text-decoration-thickness:2px}
        in the file that repeats PMR_HOME_URL / SHARE_URL, and they are here so
        that BOTH links still work if the script never runs at all. -->
   <div class="utilbar">
-    <a class="pmr-link" href="https://www.postmillenniumrenaissance.com/" target="_top">
+    <!-- ================= CORNER LOGO SETTING =================
+         Two words on the line just below this note:
+
+           data-logo="script"         the script PMR logo
+           data-logo="text"           the old text link, exactly as it was
+
+           data-logo-color="orange"   the logo in orange
+           data-logo-color="slate"    the logo in the page's quiet grey
+                                      (no effect on the text link)
+
+         To switch, change the word between the quotes and commit.
+         ======================================================== -->
+    <a class="pmr-link" data-logo="script" data-logo-color="orange" href="https://www.postmillenniumrenaissance.com/" target="_top">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
       <span class="pmr-short">PMR</span><span class="pmr-full">Post Millennium Renaissance</span>
+      <!-- The script logo, traced from Jon's artwork. One path, filled with the link's color. -->
+      <svg class="pmr-script" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" fill="currentColor" role="img" aria-label="Post Millennium Renaissance home" focusable="false"><path d="M377 1C315 12 241 65 182 140C179 144 174 150 171 153C133 198 79 293 44 376C37 393 37 392 59 392C78 392 77 392 81 381C122 276 196 164 267 100C341 34 411 14 411 59C411 79 391 110 355 144C346 152 343 155 320 172C281 201 227 228 188 238C178 240 178 240 175 246C173 249 168 258 165 265C155 283 155 283 176 278C342 239 495 86 435 18C423 5 397 -3 377 1ZM263 9C216 12 159 30 115 54C13 111 -32 218 25 269C40 282 45 282 66 262C80 250 80 250 66 248C31 241 27 198 58 152C91 104 144 70 218 52C238 47 238 47 246 38C250 34 258 26 265 20C279 8 279 8 263 9ZM881 9C820 15 772 40 729 88C687 134 677 184 708 196C714 198 715 197 716 188C719 148 768 87 815 63C891 25 957 43 950 99C940 167 867 234 787 248C776 250 776 249 778 267C780 281 779 281 786 285C795 290 801 302 809 327C817 349 822 359 832 369C867 407 927 402 987 356C1000 345 1000 345 1000 335C999 331 999 324 999 320C999 305 997 304 988 312C958 341 916 361 893 359C867 357 854 344 842 308C836 291 833 286 830 281C826 275 827 274 837 270C951 226 1021 100 967 36C952 17 914 5 881 9ZM514 58C487 67 458 94 417 148C401 169 375 207 362 229C346 255 340 266 333 280C328 288 324 295 323 297C321 299 316 310 310 321C279 380 276 388 277 390C277 391 284 391 294 391C315 391 311 394 327 362C334 348 342 333 345 328C347 323 353 313 357 305C365 290 381 264 393 245C396 240 403 229 408 221C413 213 419 203 423 198C426 194 432 186 435 180C460 142 499 100 514 93C532 85 528 113 505 168C502 175 498 184 496 189C490 202 477 230 459 268C441 303 422 344 419 354C416 362 416 362 434 362L449 362L456 350C483 296 495 276 527 224C548 190 578 151 604 125C637 91 655 93 643 128C639 140 618 182 597 222C546 317 537 364 563 389C589 414 645 393 686 342C703 321 721 297 736 275C742 267 750 255 754 249C759 242 768 229 776 218C805 175 838 134 865 106C879 91 877 87 856 89C832 92 788 139 737 216C664 324 615 375 593 363C575 354 585 320 637 216C677 138 684 120 683 97C682 77 669 64 652 64C625 64 596 86 550 140C546 144 545 143 548 137C570 82 554 44 514 58Z"/></svg>
     </a>
     <div class="util-right">
       <div class="themeswitch" id="themeSwitch" role="group" aria-label="Color scheme"></div>

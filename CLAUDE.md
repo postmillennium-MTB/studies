@@ -77,6 +77,7 @@ inline in a render function, or a threshold living inside an `if`, is a bug.
 | a tab | write the render function, add one line to `TABS` (it becomes shareable at `/studies/#<id>` for free) |
 | a theme | one entry in `THEMES` + one CSS `[data-theme="…"]` block. Nothing else — not even the pre-paint shim |
 | an exclusion | one entry in `EXCLUSIONS` |
+| the corner logo | not a registry: two words on the `.pmr-link` tag, under `CORNER LOGO SETTING`. `data-logo` is `script` or `text`, `data-logo-color` is `orange` or `slate` |
 | a place story | one entry in `STORIES` — `ids` are the `SITES` / `FOREIGN_SITES` ids it covers (two rows about one place share one entry), `paras`, and up to three `links`. A new site with no story simply shows no chevron |
 
 **Mobile-first.** Base styles are the phone; `@media (min-width: …)` adds the desktop.
@@ -231,6 +232,14 @@ tidy up reintroduces the bug.
 - **The theme-name labels appear at 760px, not 640px.** Four labelled pills plus the
   full "Post Millennium Renaissance" link overflow a 640px screen by 2px and pan the
   page. Below 760px the switch is swatches only, and `aria-label` carries the name.
+- **The corner logo is switched by attributes and CSS, not by JavaScript.** The main script runs
+  after the header has painted, so a constant in the data block would flash the text link first.
+  Keep the old arrow and text inside `.pmr-link`: they are what `data-logo="text"` shows, and it
+  must stay identical to the link as it was before the logo (December 2026).
+- **The corner logo's phone width is worked out from the buttons beside it.** `100% - 272px` in
+  `.pmr-link[data-logo="script"]` is the right-hand group (260px) plus the gap and 2px to spare.
+  Add a theme or a button and that number must grow, or the buttons drop to a second row on
+  ordinary phones. A new theme also needs its own `--logo-orange`.
 - **`.filterbody[hidden]{display:none}` is load-bearing.** `.filterbody` is `display:flex`,
   which outranks the `hidden` attribute; without the explicit rule the folded filter
   controls stay visible.
